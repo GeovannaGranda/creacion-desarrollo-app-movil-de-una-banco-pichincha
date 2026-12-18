@@ -1,0 +1,3372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De una · Simulador Operativo BPM</title>
+  <style>
+/* ==========================================================================
+   DE UNA · SIMULADOR OPERATIVO BPM — STYLESHEET
+   Estética Fintech App-First (De una) + Paleta TikZ BPM
+   ========================================================================== */
+
+:root {
+  --navy: #14375F;
+  --navy-dark: #0D2542;
+  --deuna-yellow: #FFDD00;
+  --deuna-purple: #5B2B82;
+  --deuna-purple-soft: #EFE8F7;
+
+  --tikz-blue-bg: #E1EEFA;
+  --tikz-green-bg: #D9EFDC;
+  --tikz-yellow-bg: #FFF3CD;
+  --tikz-red-bg: #FADCD7;
+  --tikz-gray-bg: #F0F3F6;
+
+  --bg-app: #F3F5F9;
+  --bg-card: #FFFFFF;
+  --border: #E2E8F0;
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --success: #15803D;
+  --warn: #B45309;
+  --danger: #B91C1C;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 8px rgba(20, 55, 95, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 55, 95, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: radial-gradient(circle at top right, #E1EEFA 0%, var(--bg-app) 48%, #EEF1F7 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 96px;
+}
+
+/* ==========================================================================
+   TOPBAR
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--deuna-purple);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  box-shadow: 0 3px 10px rgba(91, 43, 130, 0.25);
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--deuna-yellow);
+  display: inline-block;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.academic-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--tikz-gray-bg);
+  border: 1px solid #CBD5E1;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.topbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--tikz-gray-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.ctrl-label {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.ctrl-pill select {
+  border: none;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  outline: none;
+  cursor: pointer;
+  max-width: 185px;
+}
+
+/* ==========================================================================
+   BUTTONS, CHIPS & BADGES
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  font-size: 0.82rem;
+  padding: 8px 14px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--navy-dark);
+}
+
+.btn-deuna {
+  background: var(--deuna-yellow);
+  color: var(--navy-dark);
+  box-shadow: 0 3px 10px rgba(255, 221, 0, 0.35);
+}
+
+.btn-deuna:hover {
+  background: #F4D200;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+
+.btn-warn {
+  background: var(--warn);
+  color: #fff;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--tikz-gray-bg);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.chip-blue { background: var(--tikz-blue-bg); color: var(--navy); border-color: #B8D4EE; }
+.chip-green { background: var(--tikz-green-bg); color: var(--success); border-color: #A7DAB0; }
+.chip-yellow { background: var(--tikz-yellow-bg); color: var(--warn); border-color: #F3D47E; }
+.chip-red { background: var(--tikz-red-bg); color: var(--danger); border-color: #EFA89D; }
+.chip-gray { background: var(--tikz-gray-bg); color: #334155; border-color: #CBD5E1; }
+.chip-purple { background: var(--deuna-purple-soft); color: var(--deuna-purple); border-color: #D7C4EC; }
+
+/* ==========================================================================
+   MAIN CONTENT & CARDS
+   ========================================================================== */
+.main-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.mobile-stage {
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ==========================================================================
+   TAB 1: INICIO (CLON DE UNA)
+   ========================================================================== */
+.hero-wallet {
+  background: linear-gradient(135deg, var(--deuna-purple) 0%, var(--navy) 100%);
+  color: #fff;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-wallet::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(255, 221, 0, 0.14);
+  right: -35px;
+  top: -45px;
+  pointer-events: none;
+}
+
+.wallet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.wallet-user {
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.wallet-balance-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.wallet-balance {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.btn-eye {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wallet-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.wallet-metric-box {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.wallet-metric-label {
+  font-size: 0.68rem;
+  opacity: 0.85;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.wallet-metric-val {
+  font-size: 0.92rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.qa-btn {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.qa-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--navy);
+}
+
+.qa-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.qa-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.qa-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mov-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mov-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--tikz-gray-bg);
+}
+
+.mov-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mov-tag {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: var(--tikz-blue-bg);
+  color: var(--navy);
+}
+
+.mov-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.mov-time {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.mov-amount {
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.mov-pos { color: var(--success); }
+.mov-neg { color: var(--text-main); }
+
+/* ==========================================================================
+   TAB 2: SIMULADOR BPM (TIKZ 3 CARRILES)
+   ========================================================================== */
+.bpm-header-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rules-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bpm-workspace {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 14px;
+  align-items: start;
+}
+
+.canvas-card {
+  padding: 12px;
+  overflow: hidden;
+}
+
+.canvas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.svg-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-md);
+  background: #FAFBFD;
+}
+
+svg.tikz-svg {
+  width: 100%;
+  min-width: 740px;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.tikz-node {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.tikz-node:hover .node-shape {
+  filter: drop-shadow(0 3px 6px rgba(20, 55, 95, 0.25));
+}
+
+.node-current .node-shape {
+  stroke: var(--navy) !important;
+  stroke-width: 3px !important;
+}
+
+.node-selected .node-ring {
+  opacity: 1;
+}
+
+.node-ring {
+  opacity: 0;
+  fill: none;
+  stroke: var(--deuna-purple);
+  stroke-width: 2.5px;
+  stroke-dasharray: 4 3;
+}
+
+@keyframes pulseNode {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.35; }
+}
+
+.pulse-active {
+  animation: pulseNode 1.6s infinite;
+}
+
+.inspector-card {
+  position: sticky;
+  top: 72px;
+}
+
+.inspector-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-group label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  width: 100%;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  background: #fff;
+  outline: none;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  border-color: var(--navy);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--tikz-gray-bg);
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--navy);
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.error-box {
+  background: var(--tikz-red-bg);
+  color: var(--danger);
+  border: 1px solid #EFA89D;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.lock-banner {
+  background: var(--tikz-yellow-bg);
+  border: 1px solid #F3D47E;
+  color: #78350F;
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   TAB 3: SEGUIMIENTO & KPIs
+   ========================================================================== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.kpi-value {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--navy);
+  margin-top: 3px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.filter-bar select {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #fff;
+}
+
+.dossier-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 10px;
+}
+
+.dossier-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.dossier-card:hover {
+  border-color: var(--navy);
+  transform: translateY(-1px);
+}
+
+.dossier-card.active {
+  border: 2px solid var(--navy);
+  background: #F8FBFF;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  background: var(--tikz-gray-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--deuna-purple), var(--navy));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 310px;
+  overflow-y: auto;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--tikz-gray-bg);
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   TAB 4: IA & BIG DATA
+   ========================================================================== */
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+.bar-bg {
+  height: 10px;
+  background: var(--tikz-gray-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-val {
+  height: 100%;
+  background: var(--navy);
+  border-radius: 999px;
+}
+
+.alert-box {
+  border: 1px solid #F3D47E;
+  background: #FFFBEB;
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-reply {
+  background: var(--tikz-blue-bg);
+  color: var(--navy);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   BOTTOM NAV
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1160px;
+  z-index: 45;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px 8px;
+  gap: 4px;
+}
+
+.nav-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nav-tab svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-tab.active {
+  color: var(--navy);
+  background: var(--tikz-blue-bg);
+}
+
+.nav-badge {
+  position: absolute;
+  top: 4px;
+  right: calc(50% - 28px);
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+}
+
+.nav-badge-warn {
+  background: var(--danger);
+}
+
+/* ==========================================================================
+   MODAL & TOAST
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy-dark);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  z-index: 70;
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 960px) {
+  .bpm-workspace {
+    grid-template-columns: 1fr;
+  }
+  .inspector-card {
+    position: static;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .ai-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    padding: 8px 12px;
+  }
+  .quick-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .wallet-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR COMPACTA -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-logo" aria-label="De una Banco Pichincha">
+          <span class="brand-mark">De una</span>
+          <span class="brand-dot"></span>
+          <span class="brand-sub">BPM</span>
+        </div>
+        <span class="academic-badge">Demo académico · localStorage</span>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="ctrl-pill" title="Rol activo">
+          <span class="ctrl-label">Rol</span>
+          <select id="roleSelect" aria-label="Selector de rol activo"></select>
+        </label>
+
+        <label class="ctrl-pill" title="Expediente activo">
+          <span class="ctrl-label">Exp</span>
+          <select id="dossierSelect" aria-label="Selector de expediente activo"></select>
+        </label>
+
+        <button id="btnNewDossier" class="btn btn-primary btn-sm" type="button">+ Nuevo</button>
+        <button id="btnResetDemo" class="btn btn-ghost btn-sm" type="button">Reset Demo</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent" class="main-content" aria-live="polite"></main>
+
+    <!-- BOTTOM TAB NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-tab active" data-tab="inicio" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+        <span>Inicio</span>
+      </button>
+
+      <button class="nav-tab" data-tab="bpm" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="7" height="5" rx="1"/>
+          <rect x="14" y="4" width="7" height="5" rx="1"/>
+          <rect x="8.5" y="15" width="7" height="5" rx="1"/>
+          <path d="M10 6.5h4M17.5 9v3.5a2 2 0 0 1-2 2H12M6.5 9v3.5a2 2 0 0 0 2 2H12"/>
+        </svg>
+        <span>Simulador BPM</span>
+        <span id="navBadgeLane" class="nav-badge">N1</span>
+      </button>
+
+      <button class="nav-tab" data-tab="seguimiento" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19h16M4 15l4-4 4 3 6-7"/>
+          <circle cx="8" cy="11" r="1.2" fill="currentColor"/>
+          <circle cx="12" cy="14" r="1.2" fill="currentColor"/>
+          <circle cx="18" cy="7" r="1.2" fill="currentColor"/>
+        </svg>
+        <span>Seguimiento</span>
+        <span id="navBadgeExp" class="nav-badge">4</span>
+      </button>
+
+      <button class="nav-tab" data-tab="ia" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"/>
+          <circle cx="19" cy="18" r="2"/>
+        </svg>
+        <span>IA &amp; Big Data</span>
+        <span id="navBadgeAlerts" class="nav-badge nav-badge-warn">2</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL / DRAWER CONTAINER -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modalContainer" class="modal-sheet"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+/* ==========================================================================
+   DE UNA · SIMULADOR OPERATIVO BPM — DATA & INITIAL STATE
+   Prototipo académico · Persistencia localStorage
+   ========================================================================== */
+
+window.DEUNA_STORAGE_KEY = 'deuna_bpm_sim_v1';
+
+window.BPM_ROLES = [
+  { id: 'Área solicitante', short: 'Solicitante', lane: 1, color: '#14375F' },
+  { id: 'Gerencia', short: 'Gerencia', lane: 1, color: '#0F4C81' },
+  { id: 'Análisis de sistemas', short: 'Sistemas', lane: 2, color: '#1D6FA5' },
+  { id: 'Diseño', short: 'Diseño', lane: 2, color: '#6B4EFF' },
+  { id: 'Tecnología', short: 'Tecnología', lane: 2, color: '#0077B6' },
+  { id: 'Seguridad informática', short: 'Seguridad', lane: 3, color: '#B45309' },
+  { id: 'Calidad / QA', short: 'QA', lane: 3, color: '#0F766E' },
+  { id: 'Operaciones', short: 'Operaciones', lane: 3, color: '#15803D' }
+];
+
+window.BPM_LANES = [
+  { id: 1, code: 'Nivel 1', name: 'Carril 1 · Estratégico', y: 10, h: 190 },
+  { id: 2, code: 'Nivel 2', name: 'Carril 2 · Táctico', y: 210, h: 190 },
+  { id: 3, code: 'Nivel 3', name: 'Carril 3 · Operativo', y: 410, h: 210 }
+];
+
+/* Coordinates inside 1140 x 630 TikZ logical canvas */
+window.BPM_NODES = {
+  n_start: {
+    id: 'n_start',
+    lane: 1,
+    type: 'start',
+    label: 'Inicio',
+    role: 'Área solicitante',
+    x: 92, y: 82, w: 66, h: 40,
+    fields: [],
+    checks: []
+  },
+  n_need: {
+    id: 'n_need',
+    lane: 1,
+    type: 'task',
+    label: 'Identificar necesidad',
+    role: 'Área solicitante',
+    x: 205, y: 82, w: 128, h: 52,
+    fields: [
+      { key: 'objetivo', label: 'Objetivo funcional', type: 'text', placeholder: 'Ej. Pago QR interoperable', required: true },
+      { key: 'segmento', label: 'Segmento objetivo', type: 'text', placeholder: 'Ej. Independientes Quito', required: true }
+    ],
+    checks: [
+      { key: 'chk_demanda', label: 'Necesidad de usuario validada' },
+      { key: 'chk_alineacion', label: 'Alineado a estrategia De una' }
+    ],
+    next: 'd_viable'
+  },
+  d_viable: {
+    id: 'd_viable',
+    lane: 1,
+    type: 'decision',
+    label: '¿Proyecto viable?',
+    role: 'Gerencia',
+    x: 378, y: 82, w: 112, h: 66,
+    fields: [
+      { key: 'impacto', label: 'Impacto estimado', type: 'select', options: ['Alto', 'Medio', 'Bajo'], required: true }
+    ],
+    checks: [
+      { key: 'chk_viab_tec', label: 'Factibilidad técnica inicial' },
+      { key: 'chk_viab_neg', label: 'Viabilidad comercial confirmada' }
+    ],
+    yesTarget: 'n_eval',
+    noTarget: 'n_reform',
+    ruleSet: { viable: true }
+  },
+  n_reform: {
+    id: 'n_reform',
+    lane: 1,
+    type: 'rework',
+    label: 'Reformular o descartar',
+    role: 'Área solicitante',
+    x: 378, y: 162, w: 138, h: 44,
+    fields: [
+      { key: 'accion_reforma', label: 'Ajuste de propuesta', type: 'text', placeholder: 'Nuevo alcance o cierre', required: true }
+    ],
+    checks: [
+      { key: 'chk_reforma', label: 'Resolución documentada' }
+    ],
+    retryTarget: 'n_need',
+    closeStatus: 'Descartado'
+  },
+  n_eval: {
+    id: 'n_eval',
+    lane: 1,
+    type: 'task',
+    label: 'Evaluar alcance, costos y beneficios',
+    role: 'Gerencia',
+    x: 545, y: 82, w: 152, h: 56,
+    fields: [
+      { key: 'presupuestoUSD', label: 'Presupuesto (USD)', type: 'number', placeholder: '45000', required: true },
+      { key: 'roiMeses', label: 'Retorno estimado (meses)', type: 'number', placeholder: '8', required: true }
+    ],
+    checks: [
+      { key: 'chk_capex', label: 'Matriz costo-beneficio aprobada' },
+      { key: 'chk_alcance', label: 'Alcance MVP delimitado' }
+    ],
+    next: 'd_budget'
+  },
+  d_budget: {
+    id: 'd_budget',
+    lane: 1,
+    type: 'decision',
+    label: '¿Presupuesto aprobado?',
+    role: 'Gerencia',
+    x: 745, y: 82, w: 118, h: 66,
+    fields: [
+      { key: 'centroCosto', label: 'Centro de costo', type: 'text', placeholder: 'CC-DEUNA-2026', required: true }
+    ],
+    checks: [
+      { key: 'chk_fondos', label: 'Partida presupuestaria asignada' }
+    ],
+    yesTarget: 'n_auth',
+    noTarget: 'n_rev_budget',
+    ruleSet: { budgetApproved: true }
+  },
+  n_rev_budget: {
+    id: 'n_rev_budget',
+    lane: 1,
+    type: 'rework',
+    label: 'Revisar presupuesto / cancelar',
+    role: 'Gerencia',
+    x: 745, y: 162, w: 154, h: 44,
+    fields: [
+      { key: 'ajusteFinanciero', label: 'Decisión financiera', type: 'text', placeholder: 'Recorte 15% o aplazamiento', required: true }
+    ],
+    checks: [
+      { key: 'chk_fin_rev', label: 'Comité financiero notificado' }
+    ],
+    retryTarget: 'n_eval',
+    closeStatus: 'Cancelado / Aplazado'
+  },
+  n_auth: {
+    id: 'n_auth',
+    lane: 1,
+    type: 'task',
+    label: 'Autorizar inicio',
+    role: 'Gerencia',
+    x: 965, y: 82, w: 130, h: 52,
+    fields: [
+      { key: 'actaInicio', label: 'Código Acta de inicio', type: 'text', placeholder: 'ACT-2026-01', required: true }
+    ],
+    checks: [
+      { key: 'chk_sponsor', label: 'Patrocinio ejecutivo firmado' },
+      { key: 'chk_kickoff', label: 'Paso a Nivel 2 habilitado' }
+    ],
+    requiresRules: ['R1'],
+    next: 'n_reqs'
+  },
+
+  /* CARRIL 2: TÁCTICO */
+  n_reqs: {
+    id: 'n_reqs',
+    lane: 2,
+    type: 'task',
+    label: 'Levantar requisitos',
+    role: 'Análisis de sistemas',
+    x: 205, y: 282, w: 134, h: 52,
+    fields: [
+      { key: 'historiasUsuario', label: 'Historias de usuario', type: 'number', placeholder: '18', required: true },
+      { key: 'apisIntegracion', label: 'APIs / Core bancario', type: 'text', placeholder: 'QR-Core, Auth-Biometric', required: true }
+    ],
+    checks: [
+      { key: 'chk_rf', label: 'Requisitos funcionales cerrados' },
+      { key: 'chk_rnf', label: 'Criterios SLA y RNF definidos' }
+    ],
+    requiresRules: ['R1'],
+    next: 'n_design'
+  },
+  n_design: {
+    id: 'n_design',
+    lane: 2,
+    type: 'task',
+    label: 'Diseñar prototipo UX/UI',
+    role: 'Diseño',
+    x: 382, y: 282, w: 136, h: 52,
+    fields: [
+      { key: 'figmaRef', label: 'Enlace / Versión Figma', type: 'text', placeholder: 'DeUna-UI-v4.2', required: true }
+    ],
+    checks: [
+      { key: 'chk_mobile_first', label: 'Flujo app-first < 3 toques' },
+      { key: 'chk_accesibilidad', label: 'Contraste y legibilidad OK' }
+    ],
+    next: 'd_design'
+  },
+  d_design: {
+    id: 'd_design',
+    lane: 2,
+    type: 'decision',
+    label: '¿Diseño aprobado?',
+    role: 'Diseño',
+    x: 558, y: 282, w: 114, h: 66,
+    fields: [
+      { key: 'scoreUsabilidad', label: 'Puntaje usabilidad (1-10)', type: 'number', placeholder: '9', required: true }
+    ],
+    checks: [
+      { key: 'chk_ux_signoff', label: 'Validación UX/UI con negocio' }
+    ],
+    yesTarget: 'n_dev',
+    noTarget: 'n_fix_proto',
+    ruleSet: { designApproved: true }
+  },
+  n_fix_proto: {
+    id: 'n_fix_proto',
+    lane: 2,
+    type: 'rework',
+    label: 'Corregir prototipo',
+    role: 'Diseño',
+    x: 470, y: 364, w: 134, h: 42,
+    fields: [
+      { key: 'cambioUX', label: 'Corrección UX aplicada', type: 'text', placeholder: 'Simplificar pantalla confirmación', required: true }
+    ],
+    checks: [
+      { key: 'chk_proto_fix', label: 'Prototipo actualizado' }
+    ],
+    retryTarget: 'n_design'
+  },
+  n_dev: {
+    id: 'n_dev',
+    lane: 2,
+    type: 'task',
+    label: 'Programar y desarrollar',
+    role: 'Tecnología',
+    x: 738, y: 282, w: 138, h: 52,
+    fields: [
+      { key: 'repoTag', label: 'Rama / Release Tag', type: 'text', placeholder: 'release/v4.2.0-rc1', required: true }
+    ],
+    checks: [
+      { key: 'chk_code_review', label: 'Code review y build verde' },
+      { key: 'chk_unit_tests', label: 'Pruebas unitarias >= 80%' }
+    ],
+    requiresRules: ['R2'],
+    next: 'd_reqs'
+  },
+  d_reqs: {
+    id: 'd_reqs',
+    lane: 2,
+    type: 'decision',
+    label: '¿Cumple los requisitos?',
+    role: 'Análisis de sistemas',
+    x: 938, y: 282, w: 118, h: 66,
+    fields: [
+      { key: 'coberturaReq', label: 'Cobertura funcional (%)', type: 'number', placeholder: '100', required: true }
+    ],
+    checks: [
+      { key: 'chk_criterios', label: 'Criterios de aceptación verificados' }
+    ],
+    yesTarget: 'n_sec',
+    noTarget: 'n_fix_dev',
+    ruleSet: { requirementsMet: true }
+  },
+  n_fix_dev: {
+    id: 'n_fix_dev',
+    lane: 2,
+    type: 'rework',
+    label: 'Corregir errores (retraso/reasignación)',
+    role: 'Tecnología',
+    x: 838, y: 364, w: 164, h: 44,
+    fields: [
+      { key: 'retrasoHoras', label: 'Retraso estimado (h)', type: 'number', placeholder: '12', required: true },
+      { key: 'reasignacion', label: 'Reasignación de squad', type: 'text', placeholder: 'Squad Pagos Móviles', required: true }
+    ],
+    checks: [
+      { key: 'chk_hotfix', label: 'Corrección integrada en rama' }
+    ],
+    retryTarget: 'n_dev'
+  },
+
+  /* CARRIL 3: OPERATIVO */
+  n_sec: {
+    id: 'n_sec',
+    lane: 3,
+    type: 'task',
+    label: 'Validar seguridad y datos',
+    role: 'Seguridad informática',
+    x: 205, y: 484, w: 138, h: 52,
+    fields: [
+      { key: 'vulnCriticas', label: 'Vulnerabilidades críticas', type: 'number', placeholder: '0', required: true },
+      { key: 'cifrado', label: 'Protocolo TLS / Tokenización', type: 'text', placeholder: 'TLS 1.3 + OAuth2 PKCE', required: true }
+    ],
+    checks: [
+      { key: 'chk_owasp', label: 'Escaneo OWASP Mobile MASVS' },
+      { key: 'chk_datos', label: 'Protección de datos personales OK' }
+    ],
+    requiresRules: ['R3'],
+    next: 'd_sec'
+  },
+  d_sec: {
+    id: 'd_sec',
+    lane: 3,
+    type: 'decision',
+    label: '¿Seguridad aprobada?',
+    role: 'Seguridad informática',
+    x: 382, y: 484, w: 116, h: 66,
+    fields: [
+      { key: 'dictamenSec', label: 'Código dictamen', type: 'text', placeholder: 'SEC-OK-2026', required: true }
+    ],
+    checks: [
+      { key: 'chk_cero_crit', label: 'Cero vulnerabilidades críticas' }
+    ],
+    yesTarget: 'n_qa',
+    noTarget: 'n_fix_sec',
+    ruleSet: { securityApproved: true }
+  },
+  n_fix_sec: {
+    id: 'n_fix_sec',
+    lane: 3,
+    type: 'rework',
+    label: 'Corregir vulnerabilidades',
+    role: 'Seguridad informática',
+    x: 294, y: 572, w: 146, h: 42,
+    fields: [
+      { key: 'parcheSec', label: 'Parche aplicado', type: 'text', placeholder: 'Pinning certificado + sanitización', required: true }
+    ],
+    checks: [
+      { key: 'chk_retest_sec', label: 'Mitigación lista para revalidación' }
+    ],
+    retryTarget: 'n_sec'
+  },
+  n_qa: {
+    id: 'n_qa',
+    lane: 3,
+    type: 'task',
+    label: 'Ejecutar pruebas',
+    role: 'Calidad / QA',
+    x: 552, y: 484, w: 132, h: 52,
+    fields: [
+      { key: 'casosEjecutados', label: 'Casos ejecutados', type: 'number', placeholder: '48', required: true },
+      { key: 'tasaExitoQA', label: 'Tasa de éxito (%)', type: 'number', placeholder: '100', required: true }
+    ],
+    checks: [
+      { key: 'chk_e2e', label: 'Flujos E2E pagos y transferencias OK' },
+      { key: 'chk_regresion', label: 'Regresión iOS / Android aprobada' }
+    ],
+    next: 'd_qa'
+  },
+  d_qa: {
+    id: 'd_qa',
+    lane: 3,
+    type: 'decision',
+    label: '¿Pruebas satisfactorias?',
+    role: 'Calidad / QA',
+    x: 724, y: 484, w: 118, h: 66,
+    fields: [
+      { key: 'actaQA', label: 'Certificado QA', type: 'text', placeholder: 'QA-PASS-42', required: true }
+    ],
+    checks: [
+      { key: 'chk_qa_zero_block', label: 'Cero defectos bloqueantes' }
+    ],
+    yesTarget: 'n_pub',
+    noTarget: 'n_log_bugs',
+    ruleSet: { qaPassed: true }
+  },
+  n_log_bugs: {
+    id: 'n_log_bugs',
+    lane: 3,
+    type: 'rework',
+    label: 'Registrar fallos',
+    role: 'Calidad / QA',
+    x: 638, y: 572, w: 134, h: 42,
+    fields: [
+      { key: 'ticketBug', label: 'ID Incidencia QA', type: 'text', placeholder: 'BUG-409', required: true }
+    ],
+    checks: [
+      { key: 'chk_bug_log', label: 'Evidencia y logs adjuntos' }
+    ],
+    retryTarget: 'n_qa'
+  },
+  n_pub: {
+    id: 'n_pub',
+    lane: 3,
+    type: 'task',
+    label: 'Aprobar y publicar',
+    role: 'Operaciones',
+    x: 896, y: 484, w: 132, h: 52,
+    fields: [
+      { key: 'ventanaDespliegue', label: 'Ventana despliegue', type: 'text', placeholder: '22:00 ECT · Rollout 100%', required: true }
+    ],
+    checks: [
+      { key: 'chk_rollout', label: 'Monitoreo y rollback listos' },
+      { key: 'chk_tiendas', label: 'Stores App / Play verificadas' }
+    ],
+    requiresRules: ['R1', 'R2', 'R3', 'R4', 'R5'],
+    next: 'n_end',
+    exceptions: [
+      { id: 'n_exc_reject', label: 'Rechazo autorización final', status: 'Rechazado (Autorización)' },
+      { id: 'n_exc_infra', label: 'Suspensión falla infraestructura', status: 'Suspendido (Infraestructura)' }
+    ]
+  },
+  n_end: {
+    id: 'n_end',
+    lane: 3,
+    type: 'end',
+    label: 'FIN: APLICACIÓN DISPONIBLE',
+    role: 'Operaciones',
+    x: 1054, y: 484, w: 112, h: 54,
+    fields: [],
+    checks: []
+  },
+  n_exc_reject: {
+    id: 'n_exc_reject',
+    lane: 3,
+    type: 'exception',
+    label: 'Rechazo autorización final',
+    role: 'Operaciones',
+    x: 865, y: 572, w: 138, h: 42,
+    fields: [],
+    checks: []
+  },
+  n_exc_infra: {
+    id: 'n_exc_infra',
+    lane: 3,
+    type: 'exception',
+    label: 'Suspensión infraestructura',
+    role: 'Operaciones',
+    x: 1030, y: 572, w: 144, h: 42,
+    fields: [
+      { key: 'planRecuperacion', label: 'Plan de recuperación', type: 'text', placeholder: 'Failover cluster pagos', required: true }
+    ],
+    checks: [
+      { key: 'chk_infra_ok', label: 'Infraestructura estabilizada' }
+    ],
+    resumeTarget: 'n_pub'
+  }
+};
+
+/* Edges for TikZ SVG rendering: solid forward arrows & dashed return/exception arrows */
+window.BPM_EDGES = [
+  // Carril 1 forward
+  { from: 'n_start', to: 'n_need', kind: 'solid' },
+  { from: 'n_need', to: 'd_viable', kind: 'solid' },
+  { from: 'd_viable', to: 'n_eval', kind: 'solid', label: 'Sí' },
+  { from: 'n_eval', to: 'd_budget', kind: 'solid' },
+  { from: 'd_budget', to: 'n_auth', kind: 'solid', label: 'Sí' },
+  // Carril 1 returns
+  { from: 'd_viable', to: 'n_reform', kind: 'dashed', label: 'No' },
+  { from: 'n_reform', to: 'n_need', kind: 'return', path: 'M 309 162 L 205 162 L 205 112' },
+  { from: 'd_budget', to: 'n_rev_budget', kind: 'dashed', label: 'No' },
+  { from: 'n_rev_budget', to: 'n_eval', kind: 'return', path: 'M 668 162 L 545 162 L 545 114' },
+
+  // Carril 1 -> Carril 2
+  { from: 'n_auth', to: 'n_reqs', kind: 'cross', path: 'M 965 108 L 965 218 L 205 218 L 205 253' },
+
+  // Carril 2 forward
+  { from: 'n_reqs', to: 'n_design', kind: 'solid' },
+  { from: 'n_design', to: 'd_design', kind: 'solid' },
+  { from: 'd_design', to: 'n_dev', kind: 'solid', label: 'Sí' },
+  { from: 'n_dev', to: 'd_reqs', kind: 'solid' },
+  // Carril 2 returns
+  { from: 'd_design', to: 'n_fix_proto', kind: 'dashed', label: 'No' },
+  { from: 'n_fix_proto', to: 'n_design', kind: 'return', path: 'M 403 364 L 382 364 L 382 312' },
+  { from: 'd_reqs', to: 'n_fix_dev', kind: 'dashed', label: 'No' },
+  { from: 'n_fix_dev', to: 'n_dev', kind: 'return', path: 'M 756 364 L 738 364 L 738 312' },
+
+  // Carril 2 -> Carril 3
+  { from: 'd_reqs', to: 'n_sec', kind: 'cross', label: 'Sí (N3)', path: 'M 997 282 L 1068 282 L 1068 420 L 205 420 L 205 455' },
+
+  // Carril 3 forward
+  { from: 'n_sec', to: 'd_sec', kind: 'solid' },
+  { from: 'd_sec', to: 'n_qa', kind: 'solid', label: 'Sí' },
+  { from: 'n_qa', to: 'd_qa', kind: 'solid' },
+  { from: 'd_qa', to: 'n_pub', kind: 'solid', label: 'Sí' },
+  { from: 'n_pub', to: 'n_end', kind: 'solid', label: 'Publicar' },
+  // Carril 3 returns
+  { from: 'd_sec', to: 'n_fix_sec', kind: 'dashed', label: 'No' },
+  { from: 'n_fix_sec', to: 'n_sec', kind: 'return', path: 'M 221 572 L 205 572 L 205 514' },
+  { from: 'd_qa', to: 'n_log_bugs', kind: 'dashed', label: 'No' },
+  { from: 'n_log_bugs', to: 'n_qa', kind: 'return', path: 'M 571 572 L 552 572 L 552 514' },
+
+  // Exceptions from n_pub
+  { from: 'n_pub', to: 'n_exc_reject', kind: 'exception', path: 'M 875 510 L 865 548' },
+  { from: 'n_pub', to: 'n_exc_infra', kind: 'exception', path: 'M 932 510 L 1030 548' }
+];
+
+window.BUSINESS_RULES = [
+  { id: 'R1', label: 'R1 · Viabilidad y presupuesto previos', key: 'r1' },
+  { id: 'R2', label: 'R2 · Diseño aprobado previo a dev', key: 'r2' },
+  { id: 'R3', label: 'R3 · Requisitos 100% cumplidos', key: 'r3' },
+  { id: 'R4', label: 'R4 · 0 vulnerabilidades críticas', key: 'r4' },
+  { id: 'R5', label: 'R5 · Pruebas QA satisfactorias', key: 'r5' }
+];
+
+window.INITIAL_DOSSIERS = [
+  {
+    id: 'EXP-2026-01',
+    title: 'Pago QR Interoperable v4.2',
+    code: 'EXP-2026-01',
+    category: 'Pagos Móviles',
+    currentNode: 'n_qa',
+    lane: 3,
+    status: 'En curso',
+    ownerRole: 'Calidad / QA',
+    createdAt: '2026-12-10 09:15',
+    updatedAt: '2026-12-17 16:40',
+    completedNodes: ['n_start', 'n_need', 'd_viable', 'n_eval', 'd_budget', 'n_auth', 'n_reqs', 'n_design', 'd_design', 'n_dev', 'd_reqs', 'n_sec', 'd_sec'],
+    reworkCount: 0,
+    flags: {
+      viable: true,
+      budgetApproved: true,
+      designApproved: true,
+      requirementsMet: true,
+      securityApproved: true,
+      qaPassed: false,
+      criticalVulnerabilities: 0,
+      delayHours: 0
+    },
+    formData: {
+      n_need: { objetivo: 'Pago QR instantáneo entre bancos', segmento: 'Independientes y comercios' },
+      d_viable: { impacto: 'Alto' },
+      n_eval: { presupuestoUSD: '42000', roiMeses: '6' },
+      d_budget: { centroCosto: 'CC-DEUNA-QR' },
+      n_auth: { actaInicio: 'ACT-2026-01' },
+      n_reqs: { historiasUsuario: '22', apisIntegracion: 'QR-Switch, Core-Pichincha' },
+      n_design: { figmaRef: 'DeUna-QR-v4.2' },
+      d_design: { scoreUsabilidad: '9' },
+      n_dev: { repoTag: 'release/v4.2.0-rc2' },
+      d_reqs: { coberturaReq: '100' },
+      n_sec: { vulnCriticas: '0', cifrado: 'TLS 1.3 + JWT ES256' },
+      d_sec: { dictamenSec: 'SEC-OK-01' },
+      n_qa: { casosEjecutados: '48', tasaExitoQA: '100' }
+    },
+    checkData: {
+      n_qa: { chk_e2e: true, chk_regresion: true }
+    },
+    history: [
+      { ts: '2026-12-10 09:15', lane: 1, node: 'Identificar necesidad', role: 'Área solicitante', action: 'Avanzar', note: 'Demanda QR interoperable en comercios de Quito.' },
+      { ts: '2026-12-11 11:20', lane: 1, node: '¿Proyecto viable?', role: 'Gerencia', action: 'Sí', note: 'Alto impacto en pagos cotidianos.' },
+      { ts: '2026-12-11 15:05', lane: 1, node: '¿Presupuesto aprobado?', role: 'Gerencia', action: 'Sí', note: 'Partida CC-DEUNA-QR aprobada ($42k).' },
+      { ts: '2026-12-12 10:00', lane: 2, node: '¿Diseño aprobado?', role: 'Diseño', action: 'Sí', note: 'Prototipo validado en 2 toques.' },
+      { ts: '2026-12-15 17:30', lane: 2, node: '¿Cumple los requisitos?', role: 'Análisis de sistemas', action: 'Sí', note: '22/22 historias verificadas.' },
+      { ts: '2026-12-17 16:40', lane: 3, node: '¿Seguridad aprobada?', role: 'Seguridad informática', action: 'Sí', note: '0 vulnerabilidades críticas.' }
+    ]
+  },
+  {
+    id: 'EXP-2026-02',
+    title: 'Cobros NFC Tap-to-Pay',
+    code: 'EXP-2026-02',
+    category: 'Contactless',
+    currentNode: 'n_fix_proto',
+    lane: 2,
+    status: 'En corrección',
+    ownerRole: 'Diseño',
+    createdAt: '2026-12-12 08:30',
+    updatedAt: '2026-12-17 14:10',
+    completedNodes: ['n_start', 'n_need', 'd_viable', 'n_eval', 'd_budget', 'n_auth', 'n_reqs', 'n_design'],
+    reworkCount: 1,
+    flags: {
+      viable: true,
+      budgetApproved: true,
+      designApproved: false,
+      requirementsMet: false,
+      securityApproved: false,
+      qaPassed: false,
+      criticalVulnerabilities: null,
+      delayHours: 0
+    },
+    formData: {
+      n_need: { objetivo: 'Cobro sin contacto NFC desde celular', segmento: 'Profesionales independientes' },
+      d_viable: { impacto: 'Alto' },
+      n_eval: { presupuestoUSD: '55000', roiMeses: '9' },
+      d_budget: { centroCosto: 'CC-DEUNA-NFC' },
+      n_auth: { actaInicio: 'ACT-2026-02' },
+      n_reqs: { historiasUsuario: '16', apisIntegracion: 'HCE-Android, Token-Vault' },
+      n_design: { figmaRef: 'DeUna-NFC-v1.0' },
+      n_fix_proto: { cambioUX: '' }
+    },
+    checkData: {},
+    history: [
+      { ts: '2026-12-12 08:30', lane: 1, node: 'Identificar necesidad', role: 'Área solicitante', action: 'Avanzar', note: 'Solicitado por emprendedores.' },
+      { ts: '2026-12-13 10:15', lane: 1, node: '¿Presupuesto aprobado?', role: 'Gerencia', action: 'Sí', note: 'Presupuesto asignado.' },
+      { ts: '2026-12-16 12:00', lane: 2, node: 'Levantar requisitos', role: 'Análisis de sistemas', action: 'Avanzar', note: 'Especificación HCE lista.' },
+      { ts: '2026-12-17 14:10', lane: 2, node: '¿Diseño aprobado?', role: 'Diseño', action: 'No (Retorno)', note: 'Confirmación biométrica requiere botón más visible.' }
+    ]
+  },
+  {
+    id: 'EXP-2026-03',
+    title: 'Microcrédito Express De una',
+    code: 'EXP-2026-03',
+    category: 'Crédito Digital',
+    currentNode: 'd_budget',
+    lane: 1,
+    status: 'En curso',
+    ownerRole: 'Gerencia',
+    createdAt: '2026-12-15 11:00',
+    updatedAt: '2026-12-17 11:45',
+    completedNodes: ['n_start', 'n_need', 'd_viable', 'n_eval'],
+    reworkCount: 0,
+    flags: {
+      viable: true,
+      budgetApproved: false,
+      designApproved: false,
+      requirementsMet: false,
+      securityApproved: false,
+      qaPassed: false,
+      criticalVulnerabilities: null,
+      delayHours: 0
+    },
+    formData: {
+      n_need: { objetivo: 'Línea rápida hasta $1,500 en app', segmento: 'Ingresos medios independientes' },
+      d_viable: { impacto: 'Medio' },
+      n_eval: { presupuestoUSD: '68000', roiMeses: '11' },
+      d_budget: { centroCosto: 'CC-DEUNA-CRED' }
+    },
+    checkData: {
+      d_budget: { chk_fondos: true }
+    },
+    history: [
+      { ts: '2026-12-15 11:00', lane: 1, node: 'Identificar necesidad', role: 'Área solicitante', action: 'Avanzar', note: 'Propuesta de liquidez inmediata.' },
+      { ts: '2026-12-16 09:45', lane: 1, node: '¿Proyecto viable?', role: 'Gerencia', action: 'Sí', note: 'Scoring alternativo viable.' },
+      { ts: '2026-12-17 11:45', lane: 1, node: 'Evaluar alcance, costos y beneficios', role: 'Gerencia', action: 'Avanzar', note: 'ROI proyectado en 11 meses.' }
+    ]
+  },
+  {
+    id: 'EXP-2026-04',
+    title: 'Billetera Base & Recargas v4.0',
+    code: 'EXP-2026-04',
+    category: 'Core Billetera',
+    currentNode: 'n_end',
+    lane: 3,
+    status: 'Publicado',
+    ownerRole: 'Operaciones',
+    createdAt: '2026-11-28 09:00',
+    updatedAt: '2026-12-09 22:15',
+    completedNodes: [
+      'n_start', 'n_need', 'd_viable', 'n_eval', 'd_budget', 'n_auth',
+      'n_reqs', 'n_design', 'd_design', 'n_dev', 'd_reqs',
+      'n_sec', 'd_sec', 'n_qa', 'd_qa', 'n_pub', 'n_end'
+    ],
+    reworkCount: 0,
+    flags: {
+      viable: true,
+      budgetApproved: true,
+      designApproved: true,
+      requirementsMet: true,
+      securityApproved: true,
+      qaPassed: true,
+      criticalVulnerabilities: 0,
+      delayHours: 0
+    },
+    formData: {
+      n_need: { objetivo: 'Recargas y transferencias P2P en 2 toques', segmento: 'Usuarios Quito / Nacional' },
+      n_eval: { presupuestoUSD: '38000', roiMeses: '5' },
+      n_sec: { vulnCriticas: '0', cifrado: 'TLS 1.3' },
+      n_pub: { ventanaDespliegue: '22:00 ECT · 100% Producción' }
+    },
+    checkData: {},
+    history: [
+      { ts: '2026-11-28 09:00', lane: 1, node: 'Identificar necesidad', role: 'Área solicitante', action: 'Avanzar', note: 'Base operativa De una.' },
+      { ts: '2026-11-30 16:00', lane: 1, node: 'Autorizar inicio', role: 'Gerencia', action: 'Avanzar', note: 'Acta ACT-2026-00 firmada.' },
+      { ts: '2026-12-04 14:20', lane: 2, node: '¿Cumple los requisitos?', role: 'Análisis de sistemas', action: 'Sí', note: '100% historias validadas.' },
+      { ts: '2026-12-07 18:10', lane: 3, node: '¿Seguridad aprobada?', role: 'Seguridad informática', action: 'Sí', note: '0 vulnerabilidades críticas.' },
+      { ts: '2026-12-09 20:00', lane: 3, node: '¿Pruebas satisfactorias?', role: 'Calidad / QA', action: 'Sí', note: 'QA E2E 100% aprobado.' },
+      { ts: '2026-12-09 22:15', lane: 3, node: 'Aprobar y publicar', role: 'Operaciones', action: 'Publicar', note: 'FIN: APLICACIÓN DISPONIBLE.' }
+    ]
+  }
+];
+
+window.INITIAL_WALLET = {
+  profile: {
+    name: 'Carlos Mendoza',
+    age: 32,
+    city: 'Quito',
+    occupation: 'Profesional independiente',
+    incomeTier: 'Ingresos medios',
+    maritalStatus: 'Soltero',
+    focus: 'Móvil, rápido y seguro'
+  },
+  balance: 1485.50,
+  hideBalance: false,
+  monthlyVolume: 2340.00,
+  movements: [
+    { id: 'MOV-901', title: 'Pago QR · Café La Ronda', time: 'Hoy · 18:42', amount: -6.50, type: 'QR', status: 'Completado' },
+    { id: 'MOV-902', title: 'Cobro De una · Diseño Web', time: 'Hoy · 15:10', amount: 320.00, type: 'P2P', status: 'Recibido' },
+    { id: 'MOV-903', title: 'Transferencia · Ana Torres', time: 'Ayer · 20:05', amount: -45.00, type: 'P2P', status: 'Completado' },
+    { id: 'MOV-904', title: 'Recarga Celular · 099****412', time: '16 Dic · 11:22', amount: -12.00, type: 'Servicio', status: 'Completado' }
+  ],
+  alerts: [
+    {
+      id: 'ALT-701',
+      title: 'Transferencia nocturna inusual',
+      target: 'Comercio Externo · $640.00',
+      time: 'Hace 4 min',
+      riskScore: 86,
+      channel: 'Móvil · IP nueva Quito',
+      status: 'Pendiente supervisión'
+    },
+    {
+      id: 'ALT-702',
+      title: '3 intentos QR consecutivos',
+      target: 'Terminal #441 · $185.00',
+      time: 'Hace 19 min',
+      riskScore: 68,
+      channel: 'QR Interoperable',
+      status: 'Pendiente supervisión'
+    }
+  ],
+  aiRecommendations: [
+    { id: 'REC-1', tag: 'UX', metric: '-28% abandono', title: 'Biometría en 1 toque en confirmación QR', applied: false },
+    { id: 'REC-2', tag: 'Riesgo', metric: '-41% falsos positivos', title: 'Umbral dinámico por horario habitual (Quito)', applied: true },
+    { id: 'REC-3', tag: 'Infra', metric: '99.98% SLA', title: 'Auto-escalado en picos quincena (18h-21h)', applied: false }
+  ]
+};
+
+window.createDefaultState = function () {
+  return {
+    activeTab: 'inicio',
+    activeRole: 'Calidad / QA',
+    activeDossierId: 'EXP-2026-01',
+    dossiers: JSON.parse(JSON.stringify(window.INITIAL_DOSSIERS)),
+    wallet: JSON.parse(JSON.stringify(window.INITIAL_WALLET)),
+    filters: {
+      lane: 'all',
+      status: 'all',
+      role: 'all'
+    },
+    aiSegment: '7d',
+    infraStressMode: false
+  };
+};
+
+window.loadState = function () {
+  try {
+    const raw = localStorage.getItem(window.DEUNA_STORAGE_KEY);
+    if (!raw) {
+      const def = window.createDefaultState();
+      window.saveState(def);
+      return def;
+    }
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.dossiers) || !parsed.wallet) {
+      const def = window.createDefaultState();
+      window.saveState(def);
+      return def;
+    }
+    return parsed;
+  } catch (e) {
+    return window.createDefaultState();
+  }
+};
+
+window.saveState = function (state) {
+  try {
+    localStorage.setItem(window.DEUNA_STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // Ignore storage quota errors in restricted sandboxes
+  }
+};
+
+</script>
+<script>
+/* ==========================================================================
+   DE UNA · SIMULADOR OPERATIVO BPM — STATE MACHINE & VALIDATION ENGINE
+   ========================================================================== */
+
+window.BPMEngine = (function () {
+  const MAIN_MILESTONES = [
+    'n_need', 'd_viable', 'n_eval', 'd_budget', 'n_auth',
+    'n_reqs', 'n_design', 'd_design', 'n_dev', 'd_reqs',
+    'n_sec', 'd_sec', 'n_qa', 'd_qa', 'n_pub', 'n_end'
+  ];
+
+  function nowStamp() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function evaluateRules(dossier) {
+    const f = dossier.flags || {};
+    const crit = f.criticalVulnerabilities;
+    const zeroCrit = crit !== null && crit !== '' && Number(crit) === 0;
+
+    return {
+      R1: Boolean(f.viable && f.budgetApproved),
+      R2: Boolean(f.designApproved),
+      R3: Boolean(f.requirementsMet),
+      R4: Boolean(zeroCrit && f.securityApproved),
+      R5: Boolean(f.qaPassed)
+    };
+  }
+
+  function getProgressPercent(dossier) {
+    if (dossier.status === 'Publicado' || dossier.currentNode === 'n_end') return 100;
+    const completedSet = new Set(dossier.completedNodes || []);
+    let hits = 0;
+    for (const id of MAIN_MILESTONES) {
+      if (completedSet.has(id)) hits++;
+    }
+    return Math.min(99, Math.round((hits / MAIN_MILESTONES.length) * 100));
+  }
+
+  function isTerminalStatus(status) {
+    return (
+      status === 'Publicado' ||
+      status === 'Descartado' ||
+      status === 'Cancelado / Aplazado' ||
+      status === 'Rechazado (Autorización)'
+    );
+  }
+
+  function getNodePermission(dossier, nodeId, activeRole) {
+    const node = window.BPM_NODES[nodeId];
+    if (!node) return { allowed: false, reason: 'Nodo inválido' };
+
+    const isCurrent = dossier.currentNode === nodeId;
+    const terminal = isTerminalStatus(dossier.status);
+    const roleMatches = activeRole === node.role;
+
+    if (terminal) {
+      return {
+        allowed: false,
+        isCurrent,
+        terminal: true,
+        requiredRole: node.role,
+        roleMismatch: false,
+        reason: `Expediente cerrado (${dossier.status})`
+      };
+    }
+
+    if (!isCurrent) {
+      return {
+        allowed: false,
+        isCurrent: false,
+        terminal: false,
+        requiredRole: node.role,
+        roleMismatch: !roleMatches,
+        reason: `Nodo actual: ${window.BPM_NODES[dossier.currentNode]?.label || dossier.currentNode}`
+      };
+    }
+
+    if (!roleMatches) {
+      return {
+        allowed: false,
+        isCurrent: true,
+        terminal: false,
+        requiredRole: node.role,
+        roleMismatch: true,
+        reason: `Bloqueado · Rol requerido: ${node.role}`
+      };
+    }
+
+    return {
+      allowed: true,
+      isCurrent: true,
+      terminal: false,
+      requiredRole: node.role,
+      roleMismatch: false,
+      reason: ''
+    };
+  }
+
+  function validateTransition(dossier, node, payload) {
+    const { actionType, formValues = {}, checkValues = {}, observation = '' } = payload;
+    const errors = [];
+    const rules = evaluateRules(dossier);
+    const isNegativeOrReturn = (
+      actionType === 'no' ||
+      actionType === 'close' ||
+      actionType === 'exception_reject' ||
+      actionType === 'exception_infra'
+    );
+
+    if (isNegativeOrReturn) {
+      if (!observation || observation.trim().length < 4) {
+        errors.push('Observación obligatoria al rechazar, devolver o suspender.');
+      }
+      if (actionType === 'close') {
+        for (const field of node.fields || []) {
+          const v = formValues[field.key];
+          if (field.required && (v === undefined || v === null || String(v).trim() === '')) {
+            errors.push(`Campo obligatorio: ${field.label}`);
+          }
+        }
+      }
+      return errors;
+    }
+
+    // Positive / forward / retry / resume / publish validation
+    for (const field of node.fields || []) {
+      const v = formValues[field.key];
+      if (field.required && (v === undefined || v === null || String(v).trim() === '')) {
+        errors.push(`Campo obligatorio: ${field.label}`);
+      } else if (field.type === 'number' && v !== undefined && String(v).trim() !== '') {
+        const num = Number(v);
+        if (Number.isNaN(num) || num < 0) {
+          errors.push(`Valor inválido en ${field.label}`);
+        }
+      }
+    }
+
+    for (const chk of node.checks || []) {
+      if (!checkValues[chk.key]) {
+        errors.push(`Marcar verificación: ${chk.label}`);
+      }
+    }
+
+    // Specific business rules
+    if (node.id === 'n_auth' || node.id === 'n_reqs') {
+      if (!rules.R1) errors.push('Regla 1: Requiere viabilidad y presupuesto aprobados antes de iniciar.');
+    }
+    if (node.id === 'n_dev') {
+      if (!rules.R2) errors.push('Regla 2: Diseño UX/UI debe estar aprobado antes de desarrollar.');
+    }
+    if (node.id === 'n_sec') {
+      if (!rules.R3) errors.push('Regla 3: Requisitos funcionales deben estar cumplidos.');
+    }
+    if (node.id === 'd_sec' && actionType === 'yes') {
+      const crit = dossier.flags.criticalVulnerabilities;
+      if (crit === null || crit === undefined || Number(crit) > 0) {
+        errors.push('Regla 4: Cero vulnerabilidades críticas requeridas (actual > 0).');
+      }
+    }
+    if (node.id === 'n_pub' && actionType === 'advance') {
+      if (!rules.R1) errors.push('Regla 1 incumplida: Viabilidad/presupuesto.');
+      if (!rules.R2) errors.push('Regla 2 incumplida: Diseño aprobado.');
+      if (!rules.R3) errors.push('Regla 3 incumplida: Requisitos cumplidos.');
+      if (!rules.R4) errors.push('Regla 4 incumplida: Cero vulnerabilidades críticas.');
+      if (!rules.R5) errors.push('Regla 5 incumplida: Pruebas QA satisfactorias.');
+    }
+
+    return errors;
+  }
+
+  function applyTransition(state, dossierId, nodeId, payload) {
+    const dossier = state.dossiers.find((d) => d.id === dossierId);
+    const node = window.BPM_NODES[nodeId];
+    if (!dossier || !node) return { ok: false, errors: ['Expediente o nodo no encontrado'] };
+
+    const perm = getNodePermission(dossier, nodeId, state.activeRole);
+    if (!perm.allowed) {
+      return { ok: false, errors: [perm.reason] };
+    }
+
+    const errors = validateTransition(dossier, node, payload);
+    if (errors.length > 0) {
+      return { ok: false, errors };
+    }
+
+    const { actionType, formValues = {}, checkValues = {}, observation = '' } = payload;
+
+    // Persist node form & check values
+    dossier.formData = dossier.formData || {};
+    dossier.checkData = dossier.checkData || {};
+    dossier.formData[nodeId] = { ...formValues };
+    dossier.checkData[nodeId] = { ...checkValues };
+
+    // Sync special flags
+    if (nodeId === 'n_sec' && formValues.vulnCriticas !== undefined) {
+      dossier.flags.criticalVulnerabilities = Number(formValues.vulnCriticas);
+    }
+    if (nodeId === 'n_fix_dev' && formValues.retrasoHoras !== undefined) {
+      dossier.flags.delayHours = (Number(dossier.flags.delayHours) || 0) + Number(formValues.retrasoHoras || 0);
+    }
+
+    const completed = new Set(dossier.completedNodes || ['n_start']);
+    let nextNodeId = nodeId;
+    let actionLabel = 'Avanzar';
+    let nextStatus = 'En curso';
+
+    if (actionType === 'advance') {
+      completed.add(nodeId);
+      nextNodeId = node.next;
+      actionLabel = nextNodeId === 'n_end' ? 'Publicar' : 'Avanzar';
+      if (nextNodeId === 'n_end') {
+        completed.add('n_end');
+        nextStatus = 'Publicado';
+      }
+    } else if (actionType === 'yes') {
+      completed.add(nodeId);
+      nextNodeId = node.yesTarget;
+      actionLabel = 'Sí';
+      if (node.ruleSet) {
+        Object.assign(dossier.flags, node.ruleSet);
+      }
+    } else if (actionType === 'no') {
+      nextNodeId = node.noTarget;
+      actionLabel = 'No (Retorno)';
+      nextStatus = 'En corrección';
+      dossier.reworkCount = (dossier.reworkCount || 0) + 1;
+      if (node.ruleSet) {
+        for (const k of Object.keys(node.ruleSet)) {
+          dossier.flags[k] = false;
+        }
+      }
+    } else if (actionType === 'retry') {
+      nextNodeId = node.retryTarget;
+      actionLabel = 'Retornar';
+      nextStatus = 'En curso';
+      // Clear stale approval check on target if returning to security/qa/design
+      if (nextNodeId === 'n_sec') dossier.flags.securityApproved = false;
+      if (nextNodeId === 'n_qa') dossier.flags.qaPassed = false;
+      if (nextNodeId === 'n_design') dossier.flags.designApproved = false;
+    } else if (actionType === 'close') {
+      nextNodeId = nodeId;
+      actionLabel = node.closeStatus;
+      nextStatus = node.closeStatus;
+    } else if (actionType === 'exception_reject') {
+      nextNodeId = 'n_exc_reject';
+      actionLabel = 'Rechazo autorización final';
+      nextStatus = 'Rechazado (Autorización)';
+    } else if (actionType === 'exception_infra') {
+      nextNodeId = 'n_exc_infra';
+      actionLabel = 'Suspensión infraestructura';
+      nextStatus = 'Suspendido (Infraestructura)';
+    } else if (actionType === 'resume') {
+      nextNodeId = node.resumeTarget || 'n_pub';
+      actionLabel = 'Reanudar publicación';
+      nextStatus = 'En curso';
+    }
+
+    const targetNode = window.BPM_NODES[nextNodeId];
+    dossier.completedNodes = Array.from(completed);
+    dossier.currentNode = nextNodeId;
+    dossier.lane = targetNode ? targetNode.lane : dossier.lane;
+    dossier.ownerRole = targetNode ? targetNode.role : dossier.ownerRole;
+    dossier.status = nextStatus;
+    dossier.updatedAt = nowStamp();
+
+    dossier.history = dossier.history || [];
+    dossier.history.push({
+      ts: dossier.updatedAt,
+      lane: node.lane,
+      node: node.label,
+      role: state.activeRole,
+      action: actionLabel,
+      note: (observation && observation.trim()) ? observation.trim() : `${node.label} completado.`
+    });
+
+    window.saveState(state);
+    return { ok: true, dossier, nextNode: targetNode };
+  }
+
+  function createDossier(state, title, category, objective) {
+    const num = state.dossiers.length + 1;
+    const code = `EXP-2026-${String(num).padStart(2, '0')}`;
+    const ts = nowStamp();
+    const newDossier = {
+      id: code,
+      code,
+      title: title.trim(),
+      category: category || 'Pagos Móviles',
+      currentNode: 'n_need',
+      lane: 1,
+      status: 'En curso',
+      ownerRole: 'Área solicitante',
+      createdAt: ts,
+      updatedAt: ts,
+      completedNodes: ['n_start'],
+      reworkCount: 0,
+      flags: {
+        viable: false,
+        budgetApproved: false,
+        designApproved: false,
+        requirementsMet: false,
+        securityApproved: false,
+        qaPassed: false,
+        criticalVulnerabilities: null,
+        delayHours: 0
+      },
+      formData: {
+        n_need: { objetivo: objective.trim(), segmento: 'Clientes móviles De una' }
+      },
+      checkData: {},
+      history: [
+        {
+          ts,
+          lane: 1,
+          node: 'Inicio',
+          role: 'Área solicitante',
+          action: 'Apertura',
+          note: `Expediente creado: ${title.trim()}`
+        }
+      ]
+    };
+    state.dossiers.unshift(newDossier);
+    state.activeDossierId = newDossier.id;
+    state.activeRole = 'Área solicitante';
+    window.saveState(state);
+    return newDossier;
+  }
+
+  function computeKPIs(dossiers) {
+    const total = dossiers.length;
+    if (total === 0) {
+      return {
+        total: 0,
+        inProgress: 0,
+        reworkActive: 0,
+        published: 0,
+        exceptionsOrClosed: 0,
+        reworkTotal: 0,
+        avgProgress: 0,
+        rulesComplianceRate: 0,
+        byLane: { 1: 0, 2: 0, 3: 0 }
+      };
+    }
+
+    let inProgress = 0;
+    let reworkActive = 0;
+    let published = 0;
+    let exceptionsOrClosed = 0;
+    let reworkTotal = 0;
+    let progressSum = 0;
+    let rulesPassed = 0;
+    const byLane = { 1: 0, 2: 0, 3: 0 };
+
+    for (const d of dossiers) {
+      if (d.status === 'Publicado') published++;
+      else if (d.status === 'En corrección') {
+        inProgress++;
+        reworkActive++;
+      } else if (d.status === 'En curso') {
+        inProgress++;
+      } else {
+        exceptionsOrClosed++;
+      }
+
+      reworkTotal += Number(d.reworkCount || 0);
+      progressSum += getProgressPercent(d);
+      byLane[d.lane] = (byLane[d.lane] || 0) + 1;
+
+      const r = evaluateRules(d);
+      const countTrue = Object.values(r).filter(Boolean).length;
+      rulesPassed += countTrue;
+    }
+
+    return {
+      total,
+      inProgress,
+      reworkActive,
+      published,
+      exceptionsOrClosed,
+      reworkTotal,
+      avgProgress: Math.round(progressSum / total),
+      rulesComplianceRate: Math.round((rulesPassed / (total * 5)) * 100),
+      byLane
+    };
+  }
+
+  return {
+    nowStamp,
+    evaluateRules,
+    getProgressPercent,
+    isTerminalStatus,
+    getNodePermission,
+    validateTransition,
+    applyTransition,
+    createDossier,
+    computeKPIs
+  };
+})();
+
+</script>
+<script>
+/* ==========================================================================
+   DE UNA · SIMULADOR OPERATIVO BPM — UI & INTERACTIONS
+   ========================================================================== */
+
+(function () {
+  let state = window.loadState();
+  let selectedNodeId = null;
+  let lastValidationErrors = [];
+  let aiReplyText = 'Listo. Consulta métricas, bloqueos BPM o alertas.';
+
+  const $ = (id) => document.getElementById(id);
+
+  function esc(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getActiveDossier() {
+    let found = state.dossiers.find((d) => d.id === state.activeDossierId);
+    if (!found && state.dossiers.length > 0) {
+      found = state.dossiers[0];
+      state.activeDossierId = found.id;
+    }
+    return found;
+  }
+
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+  }
+
+  function statusChipClass(status) {
+    if (status === 'Publicado') return 'chip-green';
+    if (status === 'En corrección') return 'chip-yellow';
+    if (status.includes('Rechazado') || status.includes('Suspendido') || status.includes('Cancelado') || status.includes('Descartado')) {
+      return 'chip-red';
+    }
+    return 'chip-blue';
+  }
+
+  function laneChipClass(lane) {
+    if (lane === 1) return 'chip-blue';
+    if (lane === 2) return 'chip-purple';
+    return 'chip-green';
+  }
+
+  /* ========================================================================
+     HEADER & NAVIGATION SYNC
+     ======================================================================== */
+  function syncHeaderAndNav() {
+    const roleSelect = $('roleSelect');
+    roleSelect.innerHTML = window.BPM_ROLES.map(
+      (r) => `<option value="${esc(r.id)}" ${r.id === state.activeRole ? 'selected' : ''}>${esc(r.id)}</option>`
+    ).join('');
+
+    const dossierSelect = $('dossierSelect');
+    dossierSelect.innerHTML = state.dossiers.map(
+      (d) => `<option value="${esc(d.id)}" ${d.id === state.activeDossierId ? 'selected' : ''}>${esc(d.code)} · ${esc(d.title)}</option>`
+    ).join('');
+
+    const active = getActiveDossier();
+    $('navBadgeLane').textContent = active ? `N${active.lane}` : '-';
+    $('navBadgeExp').textContent = String(state.dossiers.length);
+
+    const pendingAlerts = state.wallet.alerts.filter((a) => a.status === 'Pendiente supervisión').length;
+    const alertBadge = $('navBadgeAlerts');
+    alertBadge.textContent = String(pendingAlerts);
+    alertBadge.classList.toggle('hidden', pendingAlerts === 0);
+
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+    });
+  }
+
+  /* ========================================================================
+     TAB 1: INICIO (CLON DE UNA)
+     ======================================================================== */
+  function renderInicio() {
+    const w = state.wallet;
+    const p = w.profile;
+    const kpis = window.BPMEngine.computeKPIs(state.dossiers);
+    const pendingAlerts = w.alerts.filter((a) => a.status === 'Pendiente supervisión').length;
+    const balStr = w.hideBalance ? '$ ••••' : `$${w.balance.toFixed(2)}`;
+
+    return `
+      <div class="mobile-stage">
+        <section class="card hero-wallet">
+          <div class="wallet-top">
+            <div>
+              <div class="wallet-user">Hola, ${esc(p.name)}</div>
+              <span class="chip chip-yellow" style="margin-top:4px;">Cuenta De una · Activa</span>
+            </div>
+            <button id="btnToggleBal" class="btn-eye" type="button">${w.hideBalance ? 'Mostrar' : 'Ocultar'}</button>
+          </div>
+
+          <div class="wallet-balance-row">
+            <div class="wallet-balance">${balStr}</div>
+          </div>
+
+          <div class="wallet-metrics">
+            <div class="wallet-metric-box">
+              <div class="wallet-metric-label">Flujo mes</div>
+              <div class="wallet-metric-val">$${w.monthlyVolume.toFixed(0)}</div>
+            </div>
+            <div class="wallet-metric-box">
+              <div class="wallet-metric-label">Exp. BPM</div>
+              <div class="wallet-metric-val">${kpis.inProgress} activos</div>
+            </div>
+            <div class="wallet-metric-box">
+              <div class="wallet-metric-label">Alertas IA</div>
+              <div class="wallet-metric-val">${pendingAlerts} pend.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-actions">
+          <button class="qa-btn" id="qaPay" type="button">
+            <span class="qa-icon" style="background:#FFDD00;color:#14375F;">$</span>
+            <span class="qa-label">Pagar / Transferir</span>
+          </button>
+
+          <button class="qa-btn" id="qaAlerts" type="button">
+            ${pendingAlerts > 0 ? `<span class="qa-badge">${pendingAlerts}</span>` : ''}
+            <span class="qa-icon" style="background:#FADCD7;color:#B91C1C;">!</span>
+            <span class="qa-label">Alertas en vivo</span>
+          </button>
+
+          <button class="qa-btn" id="qaDossiers" type="button">
+            <span class="qa-icon" style="background:#E1EEFA;color:#14375F;">${kpis.total}</span>
+            <span class="qa-label">Expedientes</span>
+          </button>
+
+          <button class="qa-btn" id="qaBpm" type="button">
+            <span class="qa-icon" style="background:#EFE8F7;color:#5B2B82;">◈</span>
+            <span class="qa-label">Simulador BPM</span>
+          </button>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">Perfil digital · Usuario</div>
+            <span class="chip chip-purple">Segmento clave</span>
+          </div>
+          <div class="chips-wrap">
+            <span class="chip chip-blue">${esc(p.name)} · ${p.age} años</span>
+            <span class="chip chip-gray">${esc(p.city)}</span>
+            <span class="chip chip-gray">${esc(p.occupation)}</span>
+            <span class="chip chip-green">${esc(p.incomeTier)}</span>
+            <span class="chip chip-gray">${esc(p.maritalStatus)}</span>
+            <span class="chip chip-yellow">${esc(p.focus)}</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">Movimientos recientes</div>
+            <button id="btnQuickPayLink" class="btn btn-deuna btn-sm" type="button">+ Nuevo pago</button>
+          </div>
+          <div class="mov-list">
+            ${w.movements.slice(0, 6).map((m) => `
+              <div class="mov-item">
+                <div class="mov-left">
+                  <div class="mov-tag">${esc(m.type)}</div>
+                  <div>
+                    <div class="mov-title">${esc(m.title)}</div>
+                    <div class="mov-time">${esc(m.time)} · ${esc(m.status)}</div>
+                  </div>
+                </div>
+                <div class="mov-amount ${m.amount >= 0 ? 'mov-pos' : 'mov-neg'}">
+                  ${m.amount >= 0 ? '+' : '-'}$${Math.abs(m.amount).toFixed(2)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  /* ========================================================================
+     TAB 2: SIMULADOR BPM (3 CARRILES TIKZ)
+     ======================================================================== */
+  function getNodeColors(dossier, node) {
+    const isCurrent = dossier.currentNode === node.id;
+    const isCompleted = (dossier.completedNodes || []).includes(node.id);
+
+    if (node.type === 'start') return { fill: '#14375F', stroke: '#0D2542', text: '#FFFFFF' };
+    if (node.type === 'end') return { fill: '#D9EFDC', stroke: '#15803D', text: '#14532D' };
+    if (node.type === 'exception') return { fill: '#FADCD7', stroke: '#B91C1C', text: '#7F1D1D' };
+    if (node.type === 'rework') {
+      return isCurrent
+        ? { fill: '#FFF3CD', stroke: '#B45309', text: '#78350F' }
+        : { fill: '#FFF8E1', stroke: '#D97706', text: '#78350F' };
+    }
+    if (node.type === 'decision') {
+      if (isCurrent) return { fill: '#FFF3CD', stroke: '#14375F', text: '#14375F' };
+      if (isCompleted) return { fill: '#D9EFDC', stroke: '#15803D', text: '#14532D' };
+      return { fill: '#FFF3CD', stroke: '#B45309', text: '#78350F' };
+    }
+    // standard task
+    if (isCurrent) return { fill: '#E1EEFA', stroke: '#14375F', text: '#0D2542' };
+    if (isCompleted) return { fill: '#D9EFDC', stroke: '#15803D', text: '#14532D' };
+    return { fill: '#F0F3F6', stroke: '#64748B', text: '#1E293B' };
+  }
+
+  function wrapSvgLabel(text, maxChars) {
+    const words = text.split(' ');
+    const lines = [];
+    let line = '';
+    for (const w of words) {
+      if ((line + ' ' + w).trim().length <= maxChars) {
+        line = (line + ' ' + w).trim();
+      } else {
+        if (line) lines.push(line);
+        line = w;
+      }
+    }
+    if (line) lines.push(line);
+    return lines.slice(0, 3);
+  }
+
+  function buildTikzSvg(dossier, focusNodeId) {
+    const lanesSvg = window.BPM_LANES.map((l) => `
+      <g>
+        <rect x="8" y="${l.y}" width="1174" height="${l.h}" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <rect x="8" y="${l.y}" width="36" height="${l.h}" rx="8" fill="#14375F"/>
+        <text x="26" y="${l.y + l.h / 2}" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle" transform="rotate(-90 26 ${l.y + l.h / 2})">${esc(l.name)}</text>
+      </g>
+    `).join('');
+
+    const edgesSvg = window.BPM_EDGES.map((e) => {
+      const from = window.BPM_NODES[e.from];
+      const to = window.BPM_NODES[e.to];
+      let d = e.path;
+      if (!d && from && to) {
+        if (e.kind === 'dashed') {
+          d = `M ${from.x} ${from.y + from.h / 2} L ${to.x} ${to.y - to.h / 2}`;
+        } else {
+          d = `M ${from.x + from.w / 2} ${from.y} L ${to.x - to.w / 2} ${to.y}`;
+        }
+      }
+      const isReturn = e.kind === 'dashed' || e.kind === 'return';
+      const isExc = e.kind === 'exception';
+      const stroke = isExc ? '#B91C1C' : isReturn ? '#B45309' : '#14375F';
+      const dash = (isReturn || isExc) ? 'stroke-dasharray="5 4"' : '';
+      const marker = isExc ? 'url(#arr-red)' : isReturn ? 'url(#arr-warn)' : 'url(#arr-navy)';
+
+      let labelSvg = '';
+      if (e.label && from && to) {
+        const lx = e.kind === 'cross' ? 1020 : (from.x + to.x) / 2;
+        const ly = e.kind === 'cross' ? 274 : (e.kind === 'dashed' ? (from.y + to.y) / 2 : from.y - 8);
+        labelSvg = `
+          <rect x="${lx - 18}" y="${ly - 10}" width="36" height="15" rx="4" fill="#FFFFFF" stroke="${stroke}" stroke-width="0.7"/>
+          <text x="${lx}" y="${ly + 1}" font-size="9.5" font-weight="800" fill="${stroke}" text-anchor="middle">${esc(e.label)}</text>
+        `;
+      }
+
+      return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.7" ${dash} marker-end="${marker}"/>${labelSvg}`;
+    }).join('');
+
+    const nodesSvg = Object.values(window.BPM_NODES).map((n) => {
+      const c = getNodeColors(dossier, n);
+      const isCurrent = dossier.currentNode === n.id;
+      const isSel = focusNodeId === n.id;
+      const isDone = (dossier.completedNodes || []).includes(n.id);
+      const cls = `tikz-node ${isCurrent ? 'node-current' : ''} ${isSel ? 'node-selected' : ''}`;
+
+      let shape = '';
+      let ring = '';
+      if (n.type === 'start') {
+        shape = `<ellipse class="node-shape ${isCurrent ? 'pulse-active' : ''}" cx="${n.x}" cy="${n.y}" rx="${n.w / 2}" ry="${n.h / 2}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="1.8"/>`;
+        ring = `<ellipse class="node-ring" cx="${n.x}" cy="${n.y}" rx="${n.w / 2 + 5}" ry="${n.h / 2 + 5}"/>`;
+      } else if (n.type === 'decision') {
+        const hw = n.w / 2;
+        const hh = n.h / 2;
+        const pts = `${n.x},${n.y - hh} ${n.x + hw},${n.y} ${n.x},${n.y + hh} ${n.x - hw},${n.y}`;
+        const rPts = `${n.x},${n.y - hh - 5} ${n.x + hw + 5},${n.y} ${n.x},${n.y + hh + 5} ${n.x - hw - 5},${n.y}`;
+        shape = `<polygon class="node-shape ${isCurrent ? 'pulse-active' : ''}" points="${pts}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="1.8"/>`;
+        ring = `<polygon class="node-ring" points="${rPts}"/>`;
+      } else {
+        const rx = n.type === 'end' ? 14 : 7;
+        shape = `<rect class="node-shape ${isCurrent ? 'pulse-active' : ''}" x="${n.x - n.w / 2}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}" rx="${rx}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="1.8"/>`;
+        ring = `<rect class="node-ring" x="${n.x - n.w / 2 - 4}" y="${n.y - n.h / 2 - 4}" width="${n.w + 8}" height="${n.h + 8}" rx="${rx + 2}"/>`;
+      }
+
+      const lines = wrapSvgLabel(n.label, n.type === 'decision' ? 14 : 19);
+      const startY = n.y - ((lines.length - 1) * 6);
+      const textSvg = lines.map((ln, idx) =>
+        `<text x="${n.x}" y="${startY + idx * 12}" font-size="9.5" font-weight="800" fill="${c.text}" text-anchor="middle">${esc(ln)}</text>`
+      ).join('');
+
+      const roleY = n.type === 'decision' ? (n.y - n.h / 2 - 7) : (n.y + n.h / 2 + 14);
+      const roleTag = (n.type !== 'start' && n.type !== 'end')
+        ? `<text x="${n.x}" y="${roleY}" font-size="8" font-weight="700" fill="#64748B" text-anchor="middle">${esc(n.role)}</text>`
+        : '';
+
+      const doneBadge = (isDone && !isCurrent && n.type !== 'start')
+        ? `<circle cx="${n.x + n.w / 2 - 4}" cy="${n.y - n.h / 2 + 4}" r="7" fill="#15803D"/><text x="${n.x + n.w / 2 - 4}" y="${n.y - n.h / 2 + 7}" font-size="9" font-weight="900" fill="#fff" text-anchor="middle">✓</text>`
+        : '';
+
+      return `<g class="${cls}" data-node="${esc(n.id)}">${ring}${shape}${textSvg}${roleTag}${doneBadge}</g>`;
+    }).join('');
+
+    return `
+      <svg class="tikz-svg" viewBox="0 0 1190 630" role="img" aria-label="Diagrama BPM 3 carriles De una">
+        <defs>
+          <marker id="arr-navy" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#14375F"/>
+          </marker>
+          <marker id="arr-warn" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#B45309"/>
+          </marker>
+          <marker id="arr-red" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#B91C1C"/>
+          </marker>
+        </defs>
+        ${lanesSvg}
+        ${edgesSvg}
+        ${nodesSvg}
+      </svg>
+    `;
+  }
+
+  function renderNodeInspector(dossier, nodeId) {
+    const node = window.BPM_NODES[nodeId] || window.BPM_NODES[dossier.currentNode];
+    const perm = window.BPMEngine.getNodePermission(dossier, node.id, state.activeRole);
+    const savedForm = (dossier.formData && dossier.formData[node.id]) || {};
+    const savedChecks = (dossier.checkData && dossier.checkData[node.id]) || {};
+    const isTerminal = window.BPMEngine.isTerminalStatus(dossier.status);
+    const disabledAttr = !perm.allowed ? 'disabled' : '';
+
+    const fieldsHtml = (node.fields || []).map((f) => {
+      const val = savedForm[f.key] ?? '';
+      if (f.type === 'select') {
+        return `
+          <div class="field-group">
+            <label for="fld_${esc(f.key)}">${esc(f.label)} ${f.required ? '*' : ''}</label>
+            <select id="fld_${esc(f.key)}" data-field="${esc(f.key)}" ${disabledAttr}>
+              <option value="">Seleccionar...</option>
+              ${f.options.map((o) => `<option value="${esc(o)}" ${val === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }
+      return `
+        <div class="field-group">
+          <label for="fld_${esc(f.key)}">${esc(f.label)} ${f.required ? '*' : ''}</label>
+          <input id="fld_${esc(f.key)}" type="${esc(f.type)}" data-field="${esc(f.key)}" value="${esc(val)}" placeholder="${esc(f.placeholder || '')}" ${disabledAttr} />
+        </div>
+      `;
+    }).join('');
+
+    const checksHtml = (node.checks || []).map((c) => `
+      <label class="check-row">
+        <input type="checkbox" data-check="${esc(c.key)}" ${savedChecks[c.key] ? 'checked' : ''} ${disabledAttr} />
+        <span>${esc(c.label)}</span>
+      </label>
+    `).join('');
+
+    let actionsHtml = '';
+    if (perm.allowed) {
+      if (node.type === 'task') {
+        actionsHtml = `
+          <button class="btn btn-primary" data-bpm-action="advance" type="button">
+            ${node.id === 'n_pub' ? 'Aprobar y Publicar' : 'Completar y Avanzar'}
+          </button>
+        `;
+        if (node.exceptions && node.exceptions.length) {
+          actionsHtml += `
+            <div class="action-grid" style="margin-top:4px;">
+              <button class="btn btn-danger btn-sm" data-bpm-action="exception_reject" type="button">Rechazo final</button>
+              <button class="btn btn-warn btn-sm" data-bpm-action="exception_infra" type="button">Falla infra</button>
+            </div>
+          `;
+        }
+      } else if (node.type === 'decision') {
+        actionsHtml = `
+          <div class="action-grid">
+            <button class="btn btn-success" data-bpm-action="yes" type="button">Sí · Aprobar</button>
+            <button class="btn btn-danger" data-bpm-action="no" type="button">No · Devolver</button>
+          </div>
+        `;
+      } else if (node.type === 'rework') {
+        actionsHtml = `
+          <div class="action-grid">
+            <button class="btn btn-primary" data-bpm-action="retry" type="button">Retornar a flujo</button>
+            ${node.closeStatus ? `<button class="btn btn-danger" data-bpm-action="close" type="button">${esc(node.closeStatus)}</button>` : ''}
+          </div>
+        `;
+      } else if (node.type === 'exception' && node.resumeTarget) {
+        actionsHtml = `
+          <button class="btn btn-success" data-bpm-action="resume" type="button">Restaurar y Reanudar</button>
+        `;
+      }
+    }
+
+    const errorsHtml = lastValidationErrors.length
+      ? `<div class="error-box">${lastValidationErrors.map((e) => `• ${esc(e)}`).join('<br/>')}</div>`
+      : '';
+
+    return `
+      <div class="card inspector-card">
+        <div class="card-header">
+          <div class="card-title">${esc(node.label)}</div>
+          <span class="chip ${laneChipClass(node.lane)}">Carril ${node.lane}</span>
+        </div>
+
+        <div class="inspector-section">
+          <div class="chips-wrap">
+            <span class="chip chip-blue">Rol requerido: ${esc(node.role)}</span>
+            <span class="chip ${perm.isCurrent ? 'chip-green' : 'chip-gray'}">${perm.isCurrent ? 'Nodo activo' : 'Vista lectura'}</span>
+          </div>
+
+          ${!perm.allowed ? `
+            <div class="lock-banner">
+              <span>🔒 ${esc(perm.reason)}</span>
+              ${perm.roleMismatch && perm.isCurrent && !isTerminal ? `
+                <button id="btnSwitchRequiredRole" class="btn btn-ghost btn-sm" data-role="${esc(perm.requiredRole)}" type="button">
+                  Cambiar rol a ${esc(perm.requiredRole)}
+                </button>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          ${fieldsHtml}
+          ${checksHtml}
+
+          ${perm.allowed ? `
+            <div class="field-group">
+              <label for="fld_observation">Observación (obligatoria al devolver/rechazar)</label>
+              <textarea id="fld_observation" rows="2" placeholder="Detalle de decisión o ajuste..."></textarea>
+            </div>
+          ` : ''}
+
+          ${errorsHtml}
+          ${actionsHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderBpm() {
+    const dossier = getActiveDossier();
+    if (!dossier) return '<div class="card">Sin expedientes activos.</div>';
+
+    const focusNodeId = selectedNodeId && window.BPM_NODES[selectedNodeId] ? selectedNodeId : dossier.currentNode;
+    const rules = window.BPMEngine.evaluateRules(dossier);
+    const pct = window.BPMEngine.getProgressPercent(dossier);
+
+    return `
+      <section class="card bpm-header-strip">
+        <div class="chips-wrap">
+          <span class="chip chip-purple">${esc(dossier.code)} · ${esc(dossier.title)}</span>
+          <span class="chip ${statusChipClass(dossier.status)}">${esc(dossier.status)}</span>
+          <span class="chip chip-gray">Avance ${pct}%</span>
+          <span class="chip ${dossier.reworkCount > 0 ? 'chip-yellow' : 'chip-gray'}">Retornos: ${dossier.reworkCount}</span>
+        </div>
+
+        <div class="rules-bar">
+          ${window.BUSINESS_RULES.map((r) => {
+            const ok = rules[r.id];
+            return `<span class="chip ${ok ? 'chip-green' : 'chip-gray'}">${ok ? '✓' : '○'} ${esc(r.id)}</span>`;
+          }).join('')}
+        </div>
+      </section>
+
+      <div class="bpm-workspace">
+        <section class="card canvas-card">
+          <div class="canvas-toolbar">
+            <div class="chips-wrap">
+              <span class="chip chip-blue">■ Proceso</span>
+              <span class="chip chip-yellow">◆ Decisión / Retorno</span>
+              <span class="chip chip-green">■ Aprobado / Fin</span>
+              <span class="chip chip-red">■ Excepción</span>
+            </div>
+            <button id="btnFocusCurrent" class="btn btn-ghost btn-sm" type="button">Ir a nodo activo</button>
+          </div>
+          <div class="svg-scroll">
+            ${buildTikzSvg(dossier, focusNodeId)}
+          </div>
+        </section>
+
+        ${renderNodeInspector(dossier, focusNodeId)}
+      </div>
+    `;
+  }
+
+  /* ========================================================================
+     TAB 3: SEGUIMIENTO & KPIs
+     ======================================================================== */
+  function renderSeguimiento() {
+    const kpis = window.BPMEngine.computeKPIs(state.dossiers);
+    const f = state.filters;
+
+    const filtered = state.dossiers.filter((d) => {
+      if (f.lane !== 'all' && String(d.lane) !== f.lane) return false;
+      if (f.status !== 'all' && d.status !== f.status) return false;
+      if (f.role !== 'all' && d.ownerRole !== f.role) return false;
+      return true;
+    });
+
+    const statuses = Array.from(new Set(state.dossiers.map((d) => d.status)));
+    const active = getActiveDossier();
+
+    return `
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Expedientes</div>
+          <div class="kpi-value">${kpis.total}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avance promedio</div>
+          <div class="kpi-value">${kpis.avgProgress}%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Publicados</div>
+          <div class="kpi-value">${kpis.published}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cumpl. 5 reglas</div>
+          <div class="kpi-value">${kpis.rulesComplianceRate}%</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">Expedientes BPM</div>
+          <div class="filter-bar">
+            <select id="fltLane" aria-label="Filtrar por nivel">
+              <option value="all" ${f.lane === 'all' ? 'selected' : ''}>Todos niveles</option>
+              <option value="1" ${f.lane === '1' ? 'selected' : ''}>Nivel 1 · Estratégico</option>
+              <option value="2" ${f.lane === '2' ? 'selected' : ''}>Nivel 2 · Táctico</option>
+              <option value="3" ${f.lane === '3' ? 'selected' : ''}>Nivel 3 · Operativo</option>
+            </select>
+            <select id="fltStatus" aria-label="Filtrar por estado">
+              <option value="all" ${f.status === 'all' ? 'selected' : ''}>Todos estados</option>
+              ${statuses.map((st) => `<option value="${esc(st)}" ${f.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}
+            </select>
+            <select id="fltRole" aria-label="Filtrar por rol">
+              <option value="all" ${f.role === 'all' ? 'selected' : ''}>Todos roles</option>
+              ${window.BPM_ROLES.map((r) => `<option value="${esc(r.id)}" ${f.role === r.id ? 'selected' : ''}>${esc(r.id)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="dossier-list">
+          ${filtered.length === 0 ? '<div class="chip chip-gray">Sin resultados para los filtros</div>' : filtered.map((d) => {
+            const pct = window.BPMEngine.getProgressPercent(d);
+            const nodeLabel = window.BPM_NODES[d.currentNode]?.label || d.currentNode;
+            return `
+              <article class="dossier-card ${d.id === state.activeDossierId ? 'active' : ''}" data-select-dossier="${esc(d.id)}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:0.86rem;color:var(--navy);">${esc(d.code)} · ${esc(d.title)}</strong>
+                  <span class="chip ${statusChipClass(d.status)}">${esc(d.status)}</span>
+                </div>
+                <div class="chips-wrap">
+                  <span class="chip ${laneChipClass(d.lane)}">N${d.lane}</span>
+                  <span class="chip chip-gray">${esc(d.ownerRole)}</span>
+                  <span class="chip chip-blue">${esc(nodeLabel)}</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;color:var(--text-muted);font-weight:700;">
+                  <span>Avance: ${pct}% · Retornos: ${d.reworkCount}</span>
+                  <button class="btn btn-primary btn-sm" data-open-bpm="${esc(d.id)}" type="button">Abrir BPM</button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">Historial cronológico · ${esc(active ? active.code : '')}</div>
+          <span class="chip chip-gray">${active ? active.history.length : 0} eventos</span>
+        </div>
+        <div class="timeline-list">
+          ${active ? [...active.history].reverse().map((h) => `
+            <div class="timeline-row">
+              <span class="chip ${laneChipClass(h.lane)}">N${h.lane}</span>
+              <div>
+                <strong>${esc(h.node)}</strong> · <span style="color:var(--navy);font-weight:700;">${esc(h.action)}</span>
+                <div style="color:var(--text-muted);font-size:0.73rem;">${esc(h.role)} — ${esc(h.note)}</div>
+              </div>
+              <span style="font-size:0.71rem;color:var(--text-muted);font-weight:700;">${esc(h.ts)}</span>
+            </div>
+          `).join('') : ''}
+        </div>
+      </section>
+    `;
+  }
+
+  /* ========================================================================
+     TAB 4: IA & BIG DATA
+     ======================================================================== */
+  function renderIA() {
+    const seg = state.aiSegment || '7d';
+    const kpis = window.BPMEngine.computeKPIs(state.dossiers);
+    const active = getActiveDossier();
+
+    const usageMap = {
+      '7d': [
+        { label: 'Pago QR', pct: 84 },
+        { label: 'P2P Celular', pct: 68 },
+        { label: 'Recargas', pct: 43 },
+        { label: 'Cobro Link', pct: 31 }
+      ],
+      '30d': [
+        { label: 'Pago QR', pct: 79 },
+        { label: 'P2P Celular', pct: 72 },
+        { label: 'Recargas', pct: 49 },
+        { label: 'Cobro Link', pct: 37 }
+      ],
+      'quincena': [
+        { label: 'Pago QR', pct: 91 },
+        { label: 'P2P Celular', pct: 86 },
+        { label: 'Recargas', pct: 55 },
+        { label: 'Cobro Link', pct: 44 }
+      ]
+    };
+
+    const bars = usageMap[seg] || usageMap['7d'];
+    const sla = state.infraStressMode ? '98.40%' : '99.96%';
+    const latency = state.infraStressMode ? '640 ms' : '142 ms';
+    const failureRisk = Math.min(95, 14 + kpis.reworkTotal * 12 + (state.infraStressMode ? 48 : 0));
+
+    return `
+      <div class="ai-grid">
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">Patrones de uso &amp; Funciones top</div>
+            <div class="chips-wrap">
+              <button class="chip ${seg === '7d' ? 'chip-blue' : 'chip-gray'}" data-ai-seg="7d" type="button" style="cursor:pointer;">7d</button>
+              <button class="chip ${seg === '30d' ? 'chip-blue' : 'chip-gray'}" data-ai-seg="30d" type="button" style="cursor:pointer;">30d</button>
+              <button class="chip ${seg === 'quincena' ? 'chip-blue' : 'chip-gray'}" data-ai-seg="quincena" type="button" style="cursor:pointer;">Quincena</button>
+            </div>
+          </div>
+          <div class="bar-chart">
+            ${bars.map((b) => `
+              <div class="bar-row">
+                <span>${esc(b.label)}</span>
+                <div class="bar-bg"><div class="bar-val" style="width:${b.pct}%"></div></div>
+                <span>${b.pct}%</span>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">Rendimiento &amp; Predicción de fallas</div>
+            <button id="btnToggleStress" class="btn btn-sm ${state.infraStressMode ? 'btn-danger' : 'btn-ghost'}" type="button">
+              ${state.infraStressMode ? 'Pico activo' : 'Simular pico'}
+            </button>
+          </div>
+          <div class="chips-wrap" style="margin-bottom:10px;">
+            <span class="chip ${state.infraStressMode ? 'chip-red' : 'chip-green'}">SLA: ${sla}</span>
+            <span class="chip ${state.infraStressMode ? 'chip-yellow' : 'chip-blue'}">Latencia: ${latency}</span>
+            <span class="chip ${failureRisk > 50 ? 'chip-red' : 'chip-green'}">Riesgo falla: ${failureRisk}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${failureRisk}%;background:${failureRisk > 50 ? '#B91C1C' : '#15803D'}"></div></div>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);font-weight:700;">
+            <span>Retornos BPM acumulados: ${kpis.reworkTotal}</span>
+            <span>Exp. en Nivel 3: ${kpis.byLane[3] || 0}</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">Operaciones inusuales · Supervisión</div>
+            <span class="chip chip-yellow">Control humano</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${state.wallet.alerts.map((a) => `
+              <div class="alert-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:0.82rem;">${esc(a.title)}</strong>
+                  <span class="chip ${a.status === 'Pendiente supervisión' ? 'chip-red' : a.status === 'Aprobada' ? 'chip-green' : 'chip-gray'}">
+                    Riesgo ${a.riskScore} · ${esc(a.status)}
+                  </span>
+                </div>
+                <div style="font-size:0.74rem;color:var(--text-muted);font-weight:600;">${esc(a.target)} · ${esc(a.channel)} · ${esc(a.time)}</div>
+                ${a.status === 'Pendiente supervisión' ? `
+                  <div class="action-grid">
+                    <button class="btn btn-success btn-sm" data-alert-action="approve" data-alert-id="${esc(a.id)}" type="button">Aprobar</button>
+                    <button class="btn btn-danger btn-sm" data-alert-action="block" data-alert-id="${esc(a.id)}" type="button">Bloquear</button>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">Asistente virtual &amp; Recomendaciones</div>
+            <span class="chip chip-purple">IA Operativa</span>
+          </div>
+          <div class="chat-box">
+            <div class="chat-reply">${esc(aiReplyText)}</div>
+            <div class="chips-wrap">
+              <button class="chip chip-blue" data-ai-q="estado" type="button" style="cursor:pointer;">Estado ${esc(active ? active.code : '')}</button>
+              <button class="chip chip-blue" data-ai-q="cuello" type="button" style="cursor:pointer;">Cuello de botella</button>
+              <button class="chip chip-blue" data-ai-q="reglas" type="button" style="cursor:pointer;">Reglas publicación</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+              ${state.wallet.aiRecommendations.map((rec) => `
+                <div class="mov-item" style="padding:8px 10px;">
+                  <div>
+                    <span class="chip chip-purple">${esc(rec.tag)} · ${esc(rec.metric)}</span>
+                    <div style="font-size:0.78rem;font-weight:700;margin-top:4px;">${esc(rec.title)}</div>
+                  </div>
+                  <button class="btn btn-sm ${rec.applied ? 'btn-success' : 'btn-ghost'}" data-rec-id="${esc(rec.id)}" type="button">
+                    ${rec.applied ? 'Aplicada' : 'Aplicar'}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  /* ========================================================================
+     MODALS (NUEVO EXPEDIENTE & PAGAR/TRANSFERIR)
+     ======================================================================== */
+  function openModal(html) {
+    $('modalContainer').innerHTML = html;
+    $('modalBackdrop').classList.remove('hidden');
+  }
+
+  function closeModal() {
+    $('modalBackdrop').classList.add('hidden');
+    $('modalContainer').innerHTML = '';
+  }
+
+  function openNewDossierModal() {
+    openModal(`
+      <div class="card-header" style="margin-bottom:4px;">
+        <div class="card-title">Nuevo expediente BPM</div>
+        <button id="btnCloseModal" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+      <div class="field-group">
+        <label for="newTitle">Nombre iniciativa *</label>
+        <input id="newTitle" type="text" placeholder="Ej. Split de pagos entre amigos" />
+      </div>
+      <div class="field-group">
+        <label for="newCat">Categoría</label>
+        <select id="newCat">
+          <option value="Pagos Móviles">Pagos Móviles</option>
+          <option value="Seguridad & Biometría">Seguridad &amp; Biometría</option>
+          <option value="Contactless">Contactless</option>
+          <option value="Crédito Digital">Crédito Digital</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="newObj">Objetivo funcional *</label>
+        <input id="newObj" type="text" placeholder="Ej. Dividir cuenta QR en 2 toques" />
+      </div>
+      <div id="modalErr" class="error-box hidden"></div>
+      <div class="action-grid">
+        <button id="btnCancelModal" class="btn btn-ghost" type="button">Cancelar</button>
+        <button id="btnCreateDossier" class="btn btn-primary" type="button">Crear en Nivel 1</button>
+      </div>
+    `);
+
+    $('btnCloseModal').onclick = closeModal;
+    $('btnCancelModal').onclick = closeModal;
+    $('btnCreateDossier').onclick = () => {
+      const title = $('newTitle').value.trim();
+      const cat = $('newCat').value;
+      const obj = $('newObj').value.trim();
+      if (!title || !obj) {
+        $('modalErr').textContent = 'Completa nombre y objetivo funcional.';
+        $('modalErr').classList.remove('hidden');
+        return;
+      }
+      const created = window.BPMEngine.createDossier(state, title, cat, obj);
+      selectedNodeId = created.currentNode;
+      lastValidationErrors = [];
+      state.activeTab = 'bpm';
+      closeModal();
+      render();
+      showToast(`Expediente ${created.code} creado`);
+    };
+  }
+
+  function openPayModal() {
+    openModal(`
+      <div class="card-header" style="margin-bottom:4px;">
+        <div class="card-title">Pagar / Transferir · De una</div>
+        <button id="btnCloseModal" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+      <div class="chips-wrap">
+        <span class="chip chip-blue">Disponible: $${state.wallet.balance.toFixed(2)}</span>
+        <span class="chip chip-purple">Carlos Mendoza · Quito</span>
+      </div>
+      <div class="field-group">
+        <label for="payType">Canal</label>
+        <select id="payType">
+          <option value="QR">Pago QR</option>
+          <option value="P2P">Transferencia De una</option>
+          <option value="Servicio">Recarga / Servicio</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="payDest">Destinatario / Comercio *</label>
+        <input id="payDest" type="text" placeholder="Ej. Supermaxi Quito" />
+      </div>
+      <div class="field-group">
+        <label for="payAmount">Monto (USD) *</label>
+        <input id="payAmount" type="number" step="0.01" min="0.50" placeholder="25.00" />
+      </div>
+      <div id="modalErr" class="error-box hidden"></div>
+      <div class="action-grid">
+        <button id="btnCancelModal" class="btn btn-ghost" type="button">Cancelar</button>
+        <button id="btnConfirmPay" class="btn btn-deuna" type="button">Confirmar pago</button>
+      </div>
+    `);
+
+    $('btnCloseModal').onclick = closeModal;
+    $('btnCancelModal').onclick = closeModal;
+    $('btnConfirmPay').onclick = () => {
+      const type = $('payType').value;
+      const dest = $('payDest').value.trim();
+      const amount = Number($('payAmount').value);
+      if (!dest || Number.isNaN(amount) || amount <= 0) {
+        $('modalErr').textContent = 'Ingresa destinatario y monto válido.';
+        $('modalErr').classList.remove('hidden');
+        return;
+      }
+      if (amount > state.wallet.balance) {
+        $('modalErr').textContent = 'Saldo insuficiente.';
+        $('modalErr').classList.remove('hidden');
+        return;
+      }
+
+      state.wallet.balance = Number((state.wallet.balance - amount).toFixed(2));
+      state.wallet.monthlyVolume = Number((state.wallet.monthlyVolume + amount).toFixed(2));
+      const stamp = window.BPMEngine.nowStamp().slice(11);
+      state.wallet.movements.unshift({
+        id: `MOV-${Date.now().toString().slice(-4)}`,
+        title: `${type === 'QR' ? 'Pago QR' : type} · ${dest}`,
+        time: `Hoy · ${stamp}`,
+        amount: -amount,
+        type,
+        status: amount >= 400 ? 'En revisión IA' : 'Completado'
+      });
+
+      if (amount >= 400) {
+        state.wallet.alerts.unshift({
+          id: `ALT-${Date.now().toString().slice(-3)}`,
+          title: 'Monto alto fuera de rango',
+          target: `${dest} · $${amount.toFixed(2)}`,
+          time: 'Ahora',
+          riskScore: 82,
+          channel: `${type} · App móvil`,
+          status: 'Pendiente supervisión'
+        });
+      }
+
+      window.saveState(state);
+      closeModal();
+      render();
+      showToast(amount >= 400 ? 'Pago enviado con alerta IA para supervisión' : `Pago $${amount.toFixed(2)} completado`);
+    };
+  }
+
+  /* ========================================================================
+     EVENT BINDING & RENDER LOOP
+     ======================================================================== */
+  function attachMainEvents() {
+    if (state.activeTab === 'inicio') {
+      $('btnToggleBal').onclick = () => {
+        state.wallet.hideBalance = !state.wallet.hideBalance;
+        window.saveState(state);
+        render();
+      };
+      $('qaPay').onclick = openPayModal;
+      $('btnQuickPayLink').onclick = openPayModal;
+      $('qaAlerts').onclick = () => {
+        state.activeTab = 'ia';
+        window.saveState(state);
+        render();
+      };
+      $('qaDossiers').onclick = () => {
+        state.activeTab = 'seguimiento';
+        window.saveState(state);
+        render();
+      };
+      $('qaBpm').onclick = () => {
+        state.activeTab = 'bpm';
+        selectedNodeId = getActiveDossier()?.currentNode || null;
+        window.saveState(state);
+        render();
+      };
+    }
+
+    if (state.activeTab === 'bpm') {
+      const dossier = getActiveDossier();
+      document.querySelectorAll('.tikz-node').forEach((g) => {
+        g.onclick = () => {
+          selectedNodeId = g.dataset.node;
+          lastValidationErrors = [];
+          render();
+        };
+      });
+
+      const btnFocus = $('btnFocusCurrent');
+      if (btnFocus) {
+        btnFocus.onclick = () => {
+          selectedNodeId = dossier.currentNode;
+          lastValidationErrors = [];
+          render();
+        };
+      }
+
+      const btnSwitchRole = $('btnSwitchRequiredRole');
+      if (btnSwitchRole) {
+        btnSwitchRole.onclick = () => {
+          state.activeRole = btnSwitchRole.dataset.role;
+          lastValidationErrors = [];
+          window.saveState(state);
+          render();
+          showToast(`Rol activo: ${state.activeRole}`);
+        };
+      }
+
+      document.querySelectorAll('[data-bpm-action]').forEach((btn) => {
+        btn.onclick = () => {
+          const actionType = btn.dataset.bpmAction;
+          const nodeId = selectedNodeId && window.BPM_NODES[selectedNodeId] ? selectedNodeId : dossier.currentNode;
+          const formValues = {};
+          const checkValues = {};
+
+          document.querySelectorAll('[data-field]').forEach((inp) => {
+            formValues[inp.dataset.field] = inp.value;
+          });
+          document.querySelectorAll('[data-check]').forEach((chk) => {
+            checkValues[chk.dataset.check] = chk.checked;
+          });
+          const obsEl = $('fld_observation');
+          const observation = obsEl ? obsEl.value : '';
+
+          const res = window.BPMEngine.applyTransition(state, dossier.id, nodeId, {
+            actionType,
+            formValues,
+            checkValues,
+            observation
+          });
+
+          if (!res.ok) {
+            lastValidationErrors = res.errors;
+            render();
+            return;
+          }
+
+          lastValidationErrors = [];
+          selectedNodeId = res.dossier.currentNode;
+          render();
+          showToast(`Avanzado a: ${res.nextNode ? res.nextNode.label : res.dossier.status}`);
+        };
+      });
+    }
+
+    if (state.activeTab === 'seguimiento') {
+      $('fltLane').onchange = (e) => { state.filters.lane = e.target.value; window.saveState(state); render(); };
+      $('fltStatus').onchange = (e) => { state.filters.status = e.target.value; window.saveState(state); render(); };
+      $('fltRole').onchange = (e) => { state.filters.role = e.target.value; window.saveState(state); render(); };
+
+      document.querySelectorAll('[data-select-dossier]').forEach((card) => {
+        card.onclick = (e) => {
+          if (e.target.closest('[data-open-bpm]')) return;
+          state.activeDossierId = card.dataset.selectDossier;
+          window.saveState(state);
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-open-bpm]').forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.openBpm;
+          state.activeDossierId = id;
+          const d = getActiveDossier();
+          selectedNodeId = d ? d.currentNode : null;
+          lastValidationErrors = [];
+          state.activeTab = 'bpm';
+          window.saveState(state);
+          render();
+        };
+      });
+    }
+
+    if (state.activeTab === 'ia') {
+      document.querySelectorAll('[data-ai-seg]').forEach((btn) => {
+        btn.onclick = () => {
+          state.aiSegment = btn.dataset.aiSeg;
+          window.saveState(state);
+          render();
+        };
+      });
+
+      $('btnToggleStress').onclick = () => {
+        state.infraStressMode = !state.infraStressMode;
+        window.saveState(state);
+        render();
+        showToast(state.infraStressMode ? 'Simulación de pico activada' : 'Carga normal restaurada');
+      };
+
+      document.querySelectorAll('[data-alert-action]').forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.alertId;
+          const act = btn.dataset.alertAction;
+          const al = state.wallet.alerts.find((a) => a.id === id);
+          if (al) {
+            al.status = act === 'approve' ? 'Aprobada' : 'Bloqueada';
+            window.saveState(state);
+            render();
+            showToast(`Alerta ${al.status}`);
+          }
+        };
+      });
+
+      document.querySelectorAll('[data-ai-q]').forEach((btn) => {
+        btn.onclick = () => {
+          const q = btn.dataset.aiQ;
+          const active = getActiveDossier();
+          const kpis = window.BPMEngine.computeKPIs(state.dossiers);
+          if (q === 'estado' && active) {
+            const nodeName = window.BPM_NODES[active.currentNode]?.label || active.currentNode;
+            aiReplyText = `${active.code}: ${active.status} en "${nodeName}" (Carril ${active.lane}, rol ${active.ownerRole}).`;
+          } else if (q === 'cuello') {
+            aiReplyText = `Carril con más carga: N1=${kpis.byLane[1]}, N2=${kpis.byLane[2]}, N3=${kpis.byLane[3]}. Retornos totales: ${kpis.reworkTotal}.`;
+          } else if (q === 'reglas') {
+            const r = active ? window.BPMEngine.evaluateRules(active) : {};
+            const pending = Object.entries(r).filter(([, v]) => !v).map(([k]) => k);
+            aiReplyText = pending.length ? `${active.code} pendiente reglas: ${pending.join(', ')}.` : `${active.code} cumple las 5 reglas para publicar.`;
+          }
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-rec-id]').forEach((btn) => {
+        btn.onclick = () => {
+          const rec = state.wallet.aiRecommendations.find((r) => r.id === btn.dataset.recId);
+          if (rec) {
+            rec.applied = !rec.applied;
+            window.saveState(state);
+            render();
+            showToast(rec.applied ? 'Recomendación aplicada' : 'Recomendación desactivada');
+          }
+        };
+      });
+    }
+  }
+
+  function render() {
+    syncHeaderAndNav();
+    const main = $('mainContent');
+    if (state.activeTab === 'inicio') main.innerHTML = renderInicio();
+    else if (state.activeTab === 'bpm') main.innerHTML = renderBpm();
+    else if (state.activeTab === 'seguimiento') main.innerHTML = renderSeguimiento();
+    else main.innerHTML = renderIA();
+    attachMainEvents();
+  }
+
+  /* ========================================================================
+     GLOBAL CONTROLS
+     ======================================================================== */
+  $('roleSelect').onchange = (e) => {
+    state.activeRole = e.target.value;
+    lastValidationErrors = [];
+    window.saveState(state);
+    render();
+    showToast(`Rol activo: ${state.activeRole}`);
+  };
+
+  $('dossierSelect').onchange = (e) => {
+    state.activeDossierId = e.target.value;
+    const d = getActiveDossier();
+    selectedNodeId = d ? d.currentNode : null;
+    lastValidationErrors = [];
+    window.saveState(state);
+    render();
+  };
+
+  $('btnNewDossier').onclick = openNewDossierModal;
+
+  $('btnResetDemo').onclick = () => {
+    state = window.createDefaultState();
+    window.saveState(state);
+    selectedNodeId = getActiveDossier()?.currentNode || null;
+    lastValidationErrors = [];
+    render();
+    showToast('Demo restablecida en localStorage');
+  };
+
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    btn.onclick = () => {
+      state.activeTab = btn.dataset.tab;
+      if (state.activeTab === 'bpm') {
+        selectedNodeId = getActiveDossier()?.currentNode || null;
+      }
+      lastValidationErrors = [];
+      window.saveState(state);
+      render();
+    };
+  });
+
+  $('modalBackdrop').onclick = (e) => {
+    if (e.target === $('modalBackdrop')) closeModal();
+  };
+
+  render();
+})();
+
+</script>
+</body>
+</html>
